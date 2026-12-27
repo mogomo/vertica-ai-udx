@@ -1,0 +1,35 @@
+{
+ "fp32": {
+  "accuracy": {
+   "banking": 91.0,
+   "abcd": 90.0,
+   "massive_en": 87.5,
+   "massive_he": 84.0
+  },
+  "average": 88.125,
+  "same_category_as_python": "800/800",
+  "largest_confidence_difference": 1.3281982323976038e-05
+ },
+ "int8": {
+  "accuracy": {
+   "banking": 85.5,
+   "abcd": 85.0,
+   "massive_en": 88.5,
+   "massive_he": 80.5
+  },
+  "average": 84.875,
+  "same_category_as_python": "705/800",
+  "largest_confidence_difference": 0.8455330886543527
+ },
+ "int8_part": {
+  "accuracy": {
+   "banking": 86.0,
+   "abcd": 84.5,
+   "massive_en": 87.5,
+   "massive_he": 80.0
+  },
+  "average": 84.5,
+  "same_category_as_python": "695/800",
+  "largest_confidence_difference": 0.8043965805837314
+ }
+}

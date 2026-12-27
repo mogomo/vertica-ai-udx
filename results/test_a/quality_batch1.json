@@ -1,0 +1,8 @@
+{
+ "paraphrase-multilingual-MiniLM-L12-v2": {
+  "int8 batch 1": {
+   "stsb_en_spearman": 0.8417451763374697,
+   "belebele_he_ndcg10": 0.6666787202403611
+  }
+ }
+}

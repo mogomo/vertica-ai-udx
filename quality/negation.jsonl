@@ -1,0 +1,120 @@
+{"lang": "en", "group": "A", "pair": "enA0", "y": 1, "text": "My parcel has not arrived."}
+{"lang": "en", "group": "A", "pair": "enA0", "y": 0, "text": "My parcel has arrived."}
+{"lang": "en", "group": "A", "pair": "enA1", "y": 1, "text": "I did not get the refund you promised."}
+{"lang": "en", "group": "A", "pair": "enA1", "y": 0, "text": "I got the refund you promised."}
+{"lang": "en", "group": "A", "pair": "enA2", "y": 1, "text": "The new password does not work."}
+{"lang": "en", "group": "A", "pair": "enA2", "y": 0, "text": "The new password works."}
+{"lang": "en", "group": "A", "pair": "enA3", "y": 1, "text": "I cannot log in to my account."}
+{"lang": "en", "group": "A", "pair": "enA3", "y": 0, "text": "I can log in to my account again."}
+{"lang": "en", "group": "A", "pair": "enA4", "y": 1, "text": "The technician did not come this morning."}
+{"lang": "en", "group": "A", "pair": "enA4", "y": 0, "text": "The technician came this morning."}
+{"lang": "en", "group": "A", "pair": "enA5", "y": 1, "text": "My card was not accepted at the shop."}
+{"lang": "en", "group": "A", "pair": "enA5", "y": 0, "text": "My card was accepted at the shop."}
+{"lang": "en", "group": "A", "pair": "enA6", "y": 1, "text": "The invoice you sent is not correct."}
+{"lang": "en", "group": "A", "pair": "enA6", "y": 0, "text": "The invoice you sent is correct."}
+{"lang": "en", "group": "A", "pair": "enA7", "y": 1, "text": "Nobody answered my question."}
+{"lang": "en", "group": "A", "pair": "enA7", "y": 0, "text": "Somebody answered my question."}
+{"lang": "en", "group": "A", "pair": "enA8", "y": 1, "text": "The internet connection is not stable."}
+{"lang": "en", "group": "A", "pair": "enA8", "y": 0, "text": "The internet connection is stable."}
+{"lang": "en", "group": "A", "pair": "enA9", "y": 1, "text": "The discount was not applied to my order."}
+{"lang": "en", "group": "A", "pair": "enA9", "y": 0, "text": "The discount was applied to my order."}
+{"lang": "en", "group": "A", "pair": "enA10", "y": 1, "text": "The screen does not turn on."}
+{"lang": "en", "group": "A", "pair": "enA10", "y": 0, "text": "The screen turns on."}
+{"lang": "en", "group": "A", "pair": "enA11", "y": 1, "text": "I have not received the confirmation e-mail."}
+{"lang": "en", "group": "A", "pair": "enA11", "y": 0, "text": "I have received the confirmation e-mail."}
+{"lang": "en", "group": "A", "pair": "enA12", "y": 1, "text": "The shoes you sent do not fit."}
+{"lang": "en", "group": "A", "pair": "enA12", "y": 0, "text": "The shoes you sent fit well."}
+{"lang": "en", "group": "A", "pair": "enA13", "y": 1, "text": "You did not cancel my subscription as I asked."}
+{"lang": "en", "group": "A", "pair": "enA13", "y": 0, "text": "You cancelled my subscription as I asked."}
+{"lang": "en", "group": "A", "pair": "enA14", "y": 1, "text": "The replacement part is not in the box."}
+{"lang": "en", "group": "A", "pair": "enA14", "y": 0, "text": "The replacement part is in the box."}
+{"lang": "en", "group": "A", "pair": "enA15", "y": 1, "text": "The heating is not working since yesterday."}
+{"lang": "en", "group": "A", "pair": "enA15", "y": 0, "text": "The heating is working since yesterday."}
+{"lang": "en", "group": "A", "pair": "enA16", "y": 1, "text": "My balance was not updated after the deposit."}
+{"lang": "en", "group": "A", "pair": "enA16", "y": 0, "text": "My balance was updated after the deposit."}
+{"lang": "en", "group": "A", "pair": "enA17", "y": 1, "text": "The support agent was not helpful at all."}
+{"lang": "en", "group": "A", "pair": "enA17", "y": 0, "text": "The support agent was very helpful."}
+{"lang": "en", "group": "A", "pair": "enA18", "y": 1, "text": "The update did not fix the error."}
+{"lang": "en", "group": "A", "pair": "enA18", "y": 0, "text": "The update fixed the error."}
+{"lang": "en", "group": "A", "pair": "enA19", "y": 1, "text": "The room was not clean when we arrived."}
+{"lang": "en", "group": "A", "pair": "enA19", "y": 0, "text": "The room was clean when we arrived."}
+{"lang": "en", "group": "B", "pair": "enB0", "y": 1, "text": "The app still crashes when I open it."}
+{"lang": "en", "group": "B", "pair": "enB0", "y": 0, "text": "The app no longer crashes when I open it."}
+{"lang": "en", "group": "B", "pair": "enB1", "y": 1, "text": "There is a mistake in my bill."}
+{"lang": "en", "group": "B", "pair": "enB1", "y": 0, "text": "There is no mistake in my bill."}
+{"lang": "en", "group": "B", "pair": "enB2", "y": 1, "text": "I was charged twice for the same order."}
+{"lang": "en", "group": "B", "pair": "enB2", "y": 0, "text": "I was not charged twice for the same order."}
+{"lang": "en", "group": "B", "pair": "enB3", "y": 1, "text": "The delivery is late again."}
+{"lang": "en", "group": "B", "pair": "enB3", "y": 0, "text": "The delivery is not late this time."}
+{"lang": "en", "group": "B", "pair": "enB4", "y": 1, "text": "The washing machine makes a loud noise."}
+{"lang": "en", "group": "B", "pair": "enB4", "y": 0, "text": "The washing machine does not make a loud noise any more."}
+{"lang": "en", "group": "B", "pair": "enB5", "y": 1, "text": "My account is blocked."}
+{"lang": "en", "group": "B", "pair": "enB5", "y": 0, "text": "My account is not blocked any more."}
+{"lang": "en", "group": "B", "pair": "enB6", "y": 1, "text": "The box was damaged when it came."}
+{"lang": "en", "group": "B", "pair": "enB6", "y": 0, "text": "The box was not damaged when it came."}
+{"lang": "en", "group": "B", "pair": "enB7", "y": 1, "text": "The website is slow today."}
+{"lang": "en", "group": "B", "pair": "enB7", "y": 0, "text": "The website is not slow today."}
+{"lang": "en", "group": "B", "pair": "enB8", "y": 1, "text": "I have a complaint about the service."}
+{"lang": "en", "group": "B", "pair": "enB8", "y": 0, "text": "I have no complaint about the service."}
+{"lang": "en", "group": "B", "pair": "enB9", "y": 1, "text": "The phone overheats while charging."}
+{"lang": "en", "group": "B", "pair": "enB9", "y": 0, "text": "The phone does not overheat while charging."}
+{"lang": "en", "group": "B", "pair": "enB10", "y": 1, "text": "Two items are missing from my order."}
+{"lang": "en", "group": "B", "pair": "enB10", "y": 0, "text": "No items are missing from my order."}
+{"lang": "en", "group": "B", "pair": "enB11", "y": 1, "text": "The line drops during every call."}
+{"lang": "en", "group": "B", "pair": "enB11", "y": 0, "text": "The line did not drop during any call."}
+{"lang": "en", "group": "B", "pair": "enB12", "y": 1, "text": "I waited two hours for an answer."}
+{"lang": "en", "group": "B", "pair": "enB12", "y": 0, "text": "I did not have to wait for an answer."}
+{"lang": "en", "group": "B", "pair": "enB13", "y": 1, "text": "You added a hidden fee to my contract."}
+{"lang": "en", "group": "B", "pair": "enB13", "y": 0, "text": "You did not add any hidden fee to my contract."}
+{"lang": "en", "group": "B", "pair": "enB14", "y": 1, "text": "The coffee machine leaks."}
+{"lang": "en", "group": "B", "pair": "enB14", "y": 0, "text": "The coffee machine does not leak any more."}
+{"lang": "en", "group": "B", "pair": "enB15", "y": 1, "text": "I am having trouble with the payment page."}
+{"lang": "en", "group": "B", "pair": "enB15", "y": 0, "text": "I am not having any trouble with the payment page."}
+{"lang": "en", "group": "B", "pair": "enB16", "y": 1, "text": "The payment failed again."}
+{"lang": "en", "group": "B", "pair": "enB16", "y": 0, "text": "The payment did not fail this time."}
+{"lang": "en", "group": "B", "pair": "enB17", "y": 1, "text": "The driver left my package in the rain."}
+{"lang": "en", "group": "B", "pair": "enB17", "y": 0, "text": "The driver did not leave my package in the rain."}
+{"lang": "en", "group": "B", "pair": "enB18", "y": 1, "text": "Your last message confused me."}
+{"lang": "en", "group": "B", "pair": "enB18", "y": 0, "text": "Your last message did not confuse me."}
+{"lang": "en", "group": "B", "pair": "enB19", "y": 1, "text": "The jacket has a stain on the sleeve."}
+{"lang": "en", "group": "B", "pair": "enB19", "y": 0, "text": "The jacket has no stain on the sleeve."}
+{"lang": "he", "group": "A", "pair": "heA0", "y": 1, "text": "החבילה שלי לא הגיעה."}
+{"lang": "he", "group": "A", "pair": "heA0", "y": 0, "text": "החבילה שלי הגיעה."}
+{"lang": "he", "group": "A", "pair": "heA1", "y": 1, "text": "לא קיבלתי את ההחזר שהבטחתם."}
+{"lang": "he", "group": "A", "pair": "heA1", "y": 0, "text": "קיבלתי את ההחזר שהבטחתם."}
+{"lang": "he", "group": "A", "pair": "heA2", "y": 1, "text": "הסיסמה החדשה לא עובדת."}
+{"lang": "he", "group": "A", "pair": "heA2", "y": 0, "text": "הסיסמה החדשה עובדת."}
+{"lang": "he", "group": "A", "pair": "heA3", "y": 1, "text": "אני לא מצליח להיכנס לחשבון שלי."}
+{"lang": "he", "group": "A", "pair": "heA3", "y": 0, "text": "אני מצליח להיכנס לחשבון שלי."}
+{"lang": "he", "group": "A", "pair": "heA4", "y": 1, "text": "הטכנאי לא הגיע הבוקר."}
+{"lang": "he", "group": "A", "pair": "heA4", "y": 0, "text": "הטכנאי הגיע הבוקר."}
+{"lang": "he", "group": "A", "pair": "heA5", "y": 1, "text": "הכרטיס שלי לא התקבל בחנות."}
+{"lang": "he", "group": "A", "pair": "heA5", "y": 0, "text": "הכרטיס שלי התקבל בחנות."}
+{"lang": "he", "group": "A", "pair": "heA6", "y": 1, "text": "החשבונית ששלחתם לא נכונה."}
+{"lang": "he", "group": "A", "pair": "heA6", "y": 0, "text": "החשבונית ששלחתם נכונה."}
+{"lang": "he", "group": "A", "pair": "heA7", "y": 1, "text": "אף אחד לא ענה לשאלה שלי."}
+{"lang": "he", "group": "A", "pair": "heA7", "y": 0, "text": "מישהו ענה לשאלה שלי."}
+{"lang": "he", "group": "A", "pair": "heA8", "y": 1, "text": "המסך לא נדלק."}
+{"lang": "he", "group": "A", "pair": "heA8", "y": 0, "text": "המסך נדלק."}
+{"lang": "he", "group": "A", "pair": "heA9", "y": 1, "text": "העדכון לא תיקן את התקלה."}
+{"lang": "he", "group": "A", "pair": "heA9", "y": 0, "text": "העדכון תיקן את התקלה."}
+{"lang": "he", "group": "B", "pair": "heB0", "y": 1, "text": "האפליקציה עדיין קורסת כשאני פותח אותה."}
+{"lang": "he", "group": "B", "pair": "heB0", "y": 0, "text": "האפליקציה כבר לא קורסת כשאני פותח אותה."}
+{"lang": "he", "group": "B", "pair": "heB1", "y": 1, "text": "יש טעות בחשבון שלי."}
+{"lang": "he", "group": "B", "pair": "heB1", "y": 0, "text": "אין טעות בחשבון שלי."}
+{"lang": "he", "group": "B", "pair": "heB2", "y": 1, "text": "חייבתם אותי פעמיים על אותה הזמנה."}
+{"lang": "he", "group": "B", "pair": "heB2", "y": 0, "text": "לא חייבתם אותי פעמיים על אותה הזמנה."}
+{"lang": "he", "group": "B", "pair": "heB3", "y": 1, "text": "המשלוח מאחר שוב."}
+{"lang": "he", "group": "B", "pair": "heB3", "y": 0, "text": "המשלוח לא מאחר הפעם."}
+{"lang": "he", "group": "B", "pair": "heB4", "y": 1, "text": "החשבון שלי חסום."}
+{"lang": "he", "group": "B", "pair": "heB4", "y": 0, "text": "החשבון שלי כבר לא חסום."}
+{"lang": "he", "group": "B", "pair": "heB5", "y": 1, "text": "הקופסה הגיעה פגומה."}
+{"lang": "he", "group": "B", "pair": "heB5", "y": 0, "text": "הקופסה לא הגיעה פגומה."}
+{"lang": "he", "group": "B", "pair": "heB6", "y": 1, "text": "האתר איטי היום."}
+{"lang": "he", "group": "B", "pair": "heB6", "y": 0, "text": "האתר לא איטי היום."}
+{"lang": "he", "group": "B", "pair": "heB7", "y": 1, "text": "חסרים שני פריטים בהזמנה שלי."}
+{"lang": "he", "group": "B", "pair": "heB7", "y": 0, "text": "לא חסרים פריטים בהזמנה שלי."}
+{"lang": "he", "group": "B", "pair": "heB8", "y": 1, "text": "התשלום נכשל שוב."}
+{"lang": "he", "group": "B", "pair": "heB8", "y": 0, "text": "התשלום לא נכשל הפעם."}
+{"lang": "he", "group": "B", "pair": "heB9", "y": 1, "text": "מכונת הקפה דולפת."}
+{"lang": "he", "group": "B", "pair": "heB9", "y": 0, "text": "מכונת הקפה כבר לא דולפת."}

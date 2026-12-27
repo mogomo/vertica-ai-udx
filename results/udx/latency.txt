@@ -1,0 +1,10 @@
+latency ms [select 1, first UDx call, first embed, embed, embed, embed] paraphrase-multilingual-MiniLM-L12-v2/onnx/model.onnx: 3.199 15.074 632.977 19.048 21.117 16.797 
+latency ms [select 1, first UDx call, first embed, embed, embed, embed] paraphrase-multilingual-MiniLM-L12-v2/onnx/model.onnx: 2.309 19.574 573.602 21.958 21.350 20.549 
+latency ms [select 1, first UDx call, first embed, embed, embed, embed] paraphrase-multilingual-MiniLM-L12-v2/onnx/model.onnx: 2.706 17.882 596.477 22.861 19.985 19.582 
+latency ms [select 1, first UDx call, first embed, embed, embed, embed] paraphrase-multilingual-MiniLM-L12-v2/onnx/model_qint8_avx512_vnni.onnx: 2.849 18.896 199.626 12.562 15.275 13.883 
+latency ms [select 1, first UDx call, first embed, embed, embed, embed] paraphrase-multilingual-MiniLM-L12-v2/onnx/model_qint8_avx512_vnni.onnx: 2.242 16.683 221.704 11.701 10.675 13.067 
+latency ms [select 1, first UDx call, first embed, embed, embed, embed] paraphrase-multilingual-MiniLM-L12-v2/onnx/model_qint8_avx512_vnni.onnx: 1.881 17.056 234.665 13.463 12.164 12.854 
+latency ms [select 1, first UDx call, first embed, embed, embed, embed] ext_q8/model.onnx: 2.143 16.801 128.043 15.131 16.435 8.774 
+latency ms [select 1, first UDx call, first embed, embed, embed, embed] ext_q8/model.onnx: 2.271 13.152 105.969 11.915 10.439 12.430 
+latency ms [select 1, first UDx call, first embed, embed, embed, embed] ext_q8/model.onnx: 1.697 14.613 122.709 13.888 8.929 7.595 
+DONE

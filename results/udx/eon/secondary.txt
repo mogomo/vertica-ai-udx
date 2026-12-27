@@ -1,0 +1,22 @@
+== session on the secondary: instances
+mem_mb=64|node0004|2|24480|25256|2
+mem_mb=64|node0005|2|24576|25688|2
+mem_mb=1400|node0004|1|49736|49736|1
+mem_mb=1400|node0005|1|50264|50264|1
+CREATE TABLE
+5000
+COMMIT
+node=node0005 pid=3733184 models=1 peak_running=2 blocks=3 rows=2413 Rss=99284 kB Shared_Clean=6868 kB Private_Clean=49940 kB Private_Dirty=42472 kB Anonymous=42440 kB VmSize=695296 kB VmHWM=142016 kB Threads=4 
+node=node0005 pid=3733184 models=1 peak_running=2 blocks=3 rows=2413 Rss=99268 kB Shared_Clean=6868 kB Private_Clean=49940 kB Private_Dirty=42456 kB Anonymous=42424 kB VmSize=695296 kB VmHWM=142016 kB Threads=4 
+node=node0004 pid=3762023 models=1 peak_running=2 blocks=4 rows=2587 Rss=99192 kB Shared_Clean=6896 kB Private_Clean=49624 kB Private_Dirty=42668 kB Anonymous=42636 kB VmSize=695296 kB VmHWM=142132 kB Threads=4 
+node=node0004 pid=3762023 models=1 peak_running=2 blocks=4 rows=2587 Rss=99200 kB Shared_Clean=6896 kB Private_Clean=49624 kB Private_Dirty=42676 kB Anonymous=42644 kB VmSize=695296 kB VmHWM=142132 kB Threads=4 
+== vectors computed on the secondary against those of the primary (same table, 5000 texts)
+5000|5000
+== DEFAULT, from the primary, then from the secondary
+CREATE TABLE
+300
+COMMIT
+200
+COMMIT
+COMMIT
+801|801|800

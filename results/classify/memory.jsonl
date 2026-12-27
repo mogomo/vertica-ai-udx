@@ -1,0 +1,2 @@
+{"model": "fp32/model.onnx", "python_before_mb": 51, "after_loading_mb": {"rss": 491, "private": 457, "shared": 33}, "after_100_rows_mb": {"rss": 965, "private": 539, "shared": 426}, "longest_row_tokens": 333}
+{"model": "int8/model.onnx", "python_before_mb": 51, "after_loading_mb": {"rss": 407, "private": 373, "shared": 33}, "after_100_rows_mb": {"rss": 625, "private": 430, "shared": 195}, "longest_row_tokens": 333}

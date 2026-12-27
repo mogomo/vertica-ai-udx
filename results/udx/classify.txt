@@ -1,0 +1,144 @@
+Tests of vai.classify, 2026-12-27. W and E as in library.txt. Model fastino/gliner2-multi-v1, exported to ONNX, fp32, one text per call.
+The 800 rows are those of results/classify: 4 sets x 200 rows, 8 or 10 categories.
+
+== Session options, W, ONNX Runtime 1.32.0 in Python, one process. MB of its own (anonymous memory) above the start; "peak" with the given number of threads.
+   Rows of 512 and 1,024 tokens. First four lines: machine shared; last four: exclusive CPU lock, 5 s each, Banking rows (81 tokens on average).
+   Chosen: prepack 1, arena 0.
+{"prepack": 1, "arena": 1, "loaded": 483, "peak_512x1": 815, "peak_512x2": 982, "peak_512x8": 1916, "after_512x8": 1915, "peak_1024x1": 2017, "peak_1024x2": 2572}
+{"prepack": 1, "arena": 0, "loaded": 492, "peak_512x1": 689, "peak_512x2": 863, "peak_512x8": 1903, "after_512x8": 715, "peak_1024x1": 1380, "peak_1024x2": 1860}
+{"prepack": 0, "arena": 1, "loaded": 348, "peak_512x1": 680, "peak_512x2": 846, "peak_512x8": 1781, "after_512x8": 1780, "peak_1024x1": 1882, "peak_1024x2": 2437}
+{"prepack": 0, "arena": 0, "loaded": 348, "peak_512x1": 545, "peak_512x2": 719, "peak_512x8": 1750, "after_512x8": 571, "peak_1024x1": 1750, "peak_1024x2": 1750}
+{"prepack": 1, "arena": 1, "texts_per_s_16_threads": 48.7, "3_threads": 17.0, "1_thread": 6.1}
+{"prepack": 1, "arena": 0, "texts_per_s_16_threads": 45.3, "3_threads": 16.3, "1_thread": 6.1}
+{"prepack": 0, "arena": 1, "texts_per_s_16_threads": 43.5, "3_threads": 15.0, "1_thread": 5.8}
+{"prepack": 0, "arena": 0, "texts_per_s_16_threads": 43.1, "3_threads": 15.3, "1_thread": 5.7}
+
+== Engine, W, the 800 rows, 8 threads (machine shared)
+        loaded: 515 MB of its own
+ok      800 texts: 800 with the ids and 800 with the category of the reference
+ok      largest difference of a score 0.0e+00
+        8 threads, 36.3 texts/s; memory of its own: 515 MB before, 937 MB at most, 566 MB afterwards
+ok      spaces around names are removed
+ok      refused: ''
+ok      refused: '  '
+ok      refused: 'one'
+ok      refused: 'a|'
+ok      refused: '|a'
+ok      refused: 'a||b'
+ok      refused: 'a| |b'
+ok      a name that is there twice
+ok      refused: a name with [L]
+ok      refused: a name with [P]
+ok      refused: a name with [SEP_TEXT]
+ok      refused: a name with [SEP]
+ok      refused: a name with [UNK]
+ok      refused: a name with [MASK]
+ok      refused: a name with [DESCRIPTION]
+ok      refused: a name with <extra_id_5>
+ok      other brackets are allowed
+ok      the categories are too long: they need 913 of 512 tokens, and 32 must be left for the text. Use fewer or shorter names, or a larger max_tokens (at most 1024)
+ok      max_tokens too large
+ok      blank texts
+ok      a long text is cut: 64 tokens, delivery problem 1.000
+ok      [L] in a text is no category
+ok      Stop ends a running call after 330 ms
+ok      not enough memory on this node: 57157 MB are available, 200 MB are needed and 100000000 MB must stay free. Try again later, or with a smaller max_tokens
+ok      a missing model file
+All classify tests passed.
+
+== SQL, W, the 800 rows (tests/sql/classify.sh REFERENCE)
+ok      classify: 800 texts, 800 with the category of the reference, largest difference of a probability 0.0000000
+All classify tests passed.
+
+== SQL, W, tests/sql/classify.sh
+ok      classify: 40 texts, 40 with the category of the reference, largest difference of a probability 0.0000000
+ok      NULL and blank texts give NULL, an id may be NULL
+ok      the id can be a VARCHAR, the text a LONG VARCHAR; spaces around names are removed
+ok      a rare quote, Hebrew names
+ok      embed and classify in one session
+ok      no categories
+ok      one category
+ok      categories = NULL
+ok      an empty name
+ok      a name that is there twice
+ok      a special token in a name
+ok      too many categories
+ok      max_tokens too large
+ok      max_tokens too small
+ok      one argument
+ok      a number as text
+ok      a canceled classify ends after 23 ms
+ok      a query after the cancel
+All classify tests passed.
+
+== Speed and memory in SQL, W, exclusive CPU lock, one run each (scripts/classify_speed.sh). The model is loaded before the clock starts.
+With PARTITION BEST: 200 Banking texts, 31,854 ms: one instance only.
+With PARTITION BY MOD(id, 16):
+ 19:25:31 up 5 days,  2:32,  3 users,  load average: 11.67, 6.09, 4.17
+== 200 Banking texts, 10 categories
+200
+Time: First fetch (1 row): 9255.962 ms. All rows formatted: 9255.977 ms
+memory of its own at most 588 MB, mapped files then 59 MB
+== the same, max_tokens = 128
+200
+Time: First fetch (1 row): 5130.361 ms. All rows formatted: 5130.378 ms
+memory of its own at most 804 MB, mapped files then 58 MB
+== 48 texts of 512 tokens
+48
+Time: First fetch (1 row): 14326.821 ms. All rows formatted: 14326.846 ms
+memory of its own at most 1750 MB, mapped files then 44 MB
+ 19:26:02 up 5 days,  2:33,  3 users,  load average: 8.19, 5.83, 4.15
+
+== Busy threads (more than 20% of a core) 4 s after the start, W, machine shared, short texts, two categories
+PARTITION BEST: 200 rows: 1; 2,000 rows: 4; 20,000 rows: 16 with max_tokens = 128 (43 MB declared), 9 with 512 (222 MB declared)
+PARTITION BY MOD(id, 16), 200 rows, 512 tokens: 6. PARTITION BY id, 200 rows: 1.
+
+== Main library without vai.classify installed, W: make test, make test_sql (embed, learn): all passed.
+
+== E: g++ 8.5; engine test with the 40 rows of tests/data; classify installed first alone, then with the main library
+   ("embed and classify in one session" fails without the main library; the test is now left out then)
+available MB per node, before: 14388 14351 14171 14454 14478 
+Ready: minilm (Apache-2.0)
+Ready: classify (Apache-2.0)
+        loaded: 408 MB of its own
+ok      40 texts: 40 with the ids and 40 with the category of the reference
+ok      largest difference of a score 6.1e-05
+        4 threads, 11.6 texts/s; memory of its own: 408 MB before, 485 MB at most, 406 MB afterwards
+All classify tests passed.
+== classify alone, before the main library
+Installed: classify, test answer: delivery problem
+ok      classify: 40 texts, 40 with the category of the reference, largest difference of a probability 0.0000001
+FAILED  embed and classify in one session: got 'ERROR 3457:  Function vai.embed(unknown) does not exist, or permission is denied for vai.embed(unknown)
+1 checks FAILED
+== with the main library
+Installed: model minilm, 384 dimensions
+ok      classify: 40 texts, 40 with the category of the reference, largest difference of a probability 0.0000001
+ok      NULL and blank texts give NULL, an id may be NULL
+ok      the id can be a VARCHAR, the text a LONG VARCHAR; spaces around names are removed
+ok      a rare quote, Hebrew names
+ok      embed and classify in one session
+ok      no categories
+ok      one category
+ok      categories = NULL
+ok      an empty name
+ok      a name that is there twice
+ok      a special token in a name
+ok      too many categories
+ok      max_tokens too large
+ok      max_tokens too small
+ok      one argument
+ok      a number as text
+ok      a canceled classify ends after 71 ms
+ok      a query after the cancel
+All classify tests passed.
+50
+delivery problem|50
+Time: First fetch (1 row): 21170.923 ms. All rows formatted: 21170.948 ms
+node0001|1
+node0002|1
+node0003|1
+lowest available MB per node:
+13535 13507 13317 14435 14460 
+DONE
+
+make undeploy with both libraries and a table vai.concept_rules: all removed; 0 schemas, libraries and functions named vai%, 5 nodes up.

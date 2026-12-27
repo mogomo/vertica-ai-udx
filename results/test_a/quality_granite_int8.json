@@ -1,0 +1,19 @@
+{
+ "granite-embedding-97m-multilingual-r2": {
+  "int8 per channel": {
+   "stsb_en_spearman": 0.7723233859754159,
+   "belebele_he_ndcg10": 0.6371874035943723,
+   "file_mb": 98
+  },
+  "int8 per channel, MatMul only": {
+   "stsb_en_spearman": 0.7696922229716298,
+   "belebele_he_ndcg10": 0.6499382782910713,
+   "file_mb": 305
+  },
+  "shipped quint8_avx2": {
+   "stsb_en_spearman": 0.7650599304123247,
+   "belebele_he_ndcg10": 0.6384953187777709,
+   "file_mb": 98
+  }
+ }
+}

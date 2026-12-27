@@ -1,0 +1,178 @@
+{"type": "concept", "concept": "request_for_human", "version": "0.1.0", "industry": "customer support", "definition": "The customer asks to be served by a person instead of a bot, a form or a menu, or asks for a call, a manager or a personal meeting.", "included": ["a request for an agent, a manager or a named department", "a request for a call back or a meeting", "frustration with a bot, a menu or help pages that shows the wish for a person"], "not_included": ["comments about an agent they already spoke to", "a request not to be called", "questions about opening hours or jobs", "products with words such as robot or assistant in them"], "open_borders": ["a request for a manager as a complaint, not because of a bot", "a request to send a technician", "a complaint that nobody answers, with no request for contact"], "languages": ["en", "he"], "license": "MIT", "origin": "synthetic examples written for this project"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Can I talk to a real person please?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "agent"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "I want to speak to a manager."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Please have somebody call me back this afternoon.", "also": ["urgent_request"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "I've read all your help pages. None of them answers my question."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "Am I talking to a robot?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Connect me to customer service."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Stop sending me links and let me speak with someone."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Is there a phone number where a human being answers?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "Your bot has now asked me for my order number five times.", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "human. human. HUMAN."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "negation", "text": "I don't want to chat with a machine."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "negation", "text": "No, this did not answer my question. Get me an employee."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "negation", "text": "I'm not going to press another number, just put someone on the line."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Customer refuses to use the self-service portal and asks for a personal adviser."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "I'd like to discuss my mortgage with an adviser face to face, not through an online form."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Could one of your technicians phone me? It's hard to describe the noise in writing.", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "Who can I actually talk to about this?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Caller demands to be transferred to the supervisor."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "My father is 82 and can't deal with the voice menu. He needs someone who will speak to him slowly and patiently. How does he get through to one of your people directly?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Transfer me to someone in the billing department.", "also": ["payment_complaint"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "Is anybody there?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "I've explained the whole problem to the chat assistant twice and it keeps offering me the same three buttons. The case is complicated, there are two contracts and a change of name involved, so please pass me on to a colleague who can look at both files.", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "let me talk to somebody who knows the product"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Please give me the direct number of the person handling my claim."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "I doubt a computer can decide whether my claim is justified."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Can someone from the team join a call with us tomorrow? We'd like to walk through the settings together."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "I need to talk to an operator about my flight."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "I miss the days when a person picked up the phone."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Escalate this to a supervisor, please."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Don't have time for the questionnaire. Real support person please."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "How do I skip the automatic menu and get to an agent?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "If I wanted to read the FAQ again I would have done so. My case isn't in it."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Put me through to the person I spoke with on Tuesday, she knew the details."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Can I make an appointment with someone at the branch?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "pls call me, my english writing not so good"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "I'd prefer a phone call to all these emails."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "negation", "text": "This virtual assistant isn't helping, is there a colleague I can write to?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "The chat window says \"I did not understand\" to everything I write.", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "I would like the head of the department to look at my case in person."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Do you have a live chat with actual staff?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Phone note: asked three times for a call back from the technical team, nobody has called so far.", "also": ["delivery_problem"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "This is too personal to type into a form."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Send someone to the reception desk, please, there's nobody here to give us the key.", "also": ["urgent_request"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Is there someone who speaks Russian that I could talk to?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "I'm asking for a conversation with whoever is responsible for complaints."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "Pressed 1, pressed 4, pressed 2, and I'm back at the beginning.", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Your bot is useless, get me a human", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "We are a business customer with 200 lines. Who is our personal contact now that our account manager has left?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Before I sign, I'd like to go over the conditions with one of your consultants."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "I think this needs a pair of human eyes."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "I want to talk, not type."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Would it be possible to speak with a female adviser?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Representative please"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "How can I reach the store by phone? I want to ask the staff something before I drive there."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "negation", "text": "I can't solve this with the app. Someone will have to help me personally."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "chat ended by itself while i was waiting for an agent, please connect me again", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Can you ring me on my mobile after five? I can't talk at work."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "indirect", "text": "Yes, I have tried turning it off and on. Yes, I have cleared the cache. Now may I have someone who thinks along with me?", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "I'd feel better if an actual doctor's assistant called me about these insurance questions, not an automatic message."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "positive", "kind": "typical", "text": "Kindly arrange a meeting with your regional manager."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "The agent I spoke to yesterday was very helpful.", "also": ["praise"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Please don't call me, email is better."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I'm a real estate agent, do you have special rates for us?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Your representative promised to send the form, I haven't found it in my inbox yet."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "How many users can work with the assistant at the same time?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I want to call my sister in Canada, what does a minute cost?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Please tell your manager that she has a great team.", "also": ["praise"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Is the robot vacuum able to handle carpets?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I missed a call from you this morning, was it important?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "How do I add a contact person to our company account?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Can the chat bot also answer in Spanish?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I am the new manager of the shop and need my own user name."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Which button opens the menu on the remote control?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Do your technicians work on public holidays?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "What are the opening hours of your call centre?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I'd like to apply for the job as a customer service agent."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "How do I set up call forwarding to my colleague while I'm on holiday?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Someone called me and claimed to be from your bank. Is that number yours?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "The customer asked for the brochure by post, no further contact needed."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Your voice menu is well made, I found what I needed in ten seconds.", "also": ["praise"]}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I talked to three of your people and each of them told me something different."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Can I connect the speaker to my laptop?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "The human body scale in your shop, is it also sold online?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I'm building a support bot with your software, where do I set the greeting text?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "negation", "text": "No need to call me back, I found the answer on your website."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "negation", "text": "I don't need an agent, just the link to the form."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "negation", "text": "It isn't necessary to connect me with anybody, the bot solved it."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "negation", "text": "Please don't transfer me again, you can surely tell me the opening hours yourself."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "negation", "text": "I'd rather not talk on the phone, can we do this in the chat?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "negation", "text": "You don't have to send a technician, the line works again."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "What is the interest rate on the green savings account?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "How many pages can I print with one cartridge?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Do you sell gift cards?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "My company would like to rent three vans for a weekend in June."}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Can I take my guitar on board as hand luggage?"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "how long is the 2nd hand warranty for bikes"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "I'd rather pay the exit fee than spend one more month with you.", "source": "churn_threat"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Remind me why I still pay for this? Everyone in the office wants to go back to the old system we had.", "source": "churn_threat"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Told you in January, told you in February. It's April and I'm signing with your competitor on Monday.", "source": "churn_threat"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "What time does the branch on the main street open on Fridays?", "source": "churn_threat"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "the payment page keeps throwing an error after i enter the code from the bank, tried 5 times, cant pay my bill", "source": "payment_complaint"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "You're billing my late mother's account even though I sent the papers two months ago. Please, this has to stop.", "source": "payment_complaint"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "The exchange rate on this transaction has nothing to do with the rate that was published that day.", "source": "payment_complaint"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Can I bring a folding bike on the train?", "source": "payment_complaint"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Your website charged me for the premium version when I clicked on the free one. Undo the payment, please.", "source": "refund_request"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "According to your own terms, unused credit is paid out when the prepaid line is closed. I closed it in May.", "source": "refund_request"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Hello, I bought a coffee machine from your online store three weeks ago. It leaked from the first day, you replaced it, and the second one leaks as well. I have lost trust in this model and don't want a third one. Please collect it and return the purchase price to the account I paid from.", "source": "refund_request"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "I need a letter from the bank that confirms I have an account with you.", "source": "refund_request"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "you guys delivered to number 14, i live at 41", "source": "delivery_problem"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "The driver called from a town with the same name in another part of the country.", "source": "delivery_problem"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "You shipped the replacement part to the wrong branch again.", "source": "delivery_problem"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Do children under six travel free?", "source": "delivery_problem"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Your app crashes every time I open the camera.", "source": "product_defect"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "The baby monitor loses the connection every night.", "source": "product_defect"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "The freezer keeps my vegetables at a pleasant eight degrees.", "source": "product_defect"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "I'd like to move my appointment at the branch from Monday to Wednesday.", "source": "product_defect"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Finally a company that picks up the phone.", "source": "praise"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "What a pleasant surprise: you noticed I was on the wrong plan and moved me to a cheaper one by yourselves.", "source": "praise"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Three moves, two countries, one bank. I wouldn't still be here if you weren't doing it right.", "source": "praise"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "need the serial number format for model 7, where is it printed", "source": "praise"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Letter received from customer's law office, demands payment within 21 days.", "source": "legal_threat"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "The last company that treated me like this ended up paying me a settlement.", "source": "legal_threat"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "There are at least fifty of us in the group with the same problem. We are talking about a class action.", "source": "legal_threat"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "I am interested in the savings plan for children, could you send me the details?", "source": "legal_threat"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Two employees can't sign in to the shared workspace since we switched to single sign-on.", "source": "account_access_problem"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "The authenticator app was deleted with my old phone and I didn't keep the backup codes.", "source": "account_access_problem"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "My account was hacked. The password no longer works and there are orders I didn't make.", "source": "account_access_problem"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Which subway line goes to your office?", "source": "account_access_problem"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Fastest shipping you have, whatever it costs, I need the part on site tomorrow.", "source": "urgent_request"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "I know you have many requests, but this one really is pressing. My father is in hospital abroad and the clinic wants confirmation from the insurance before the operation, which is planned for this evening. Please send the letter to the clinic at once.", "source": "urgent_request"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "Block my card right now, somebody is using it!", "source": "urgent_request"}
+{"type": "example", "concept": "request_for_human", "language": "en", "label": "negative", "kind": "unrelated", "text": "What material is this blanket made of?", "source": "urgent_request"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "אפשר לדבר עם בן אדם אמיתי?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "נציג"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "תעבירו אותי למנהל בבקשה"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "indirect", "text": "אני מדבר עם רובוט?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "תחזרו אליי טלפונית היום אחרי הצהריים, זה מסובך להסביר בכתב", "also": ["urgent_request"]}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "negation", "text": "לא רוצה להתכתב עם מכונה."}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "indirect", "text": "הבוט ביקש ממני כבר חמש פעמים את מספר ההזמנה", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "negation", "text": "זה לא ענה לי על השאלה, תנו לי מישהו מהצוות"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "אבא שלי בן 82 ולא מסתדר עם התפריט הקולי. איך הוא מגיע ישירות לנציג שידבר איתו לאט ובסבלנות?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "indirect", "text": "מישהו שם?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "הלקוחה מסרבת להשתמש באתר ומבקשת יועץ אישי."}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "אפשר לקבוע פגישה עם בנקאי בסניף?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "indirect", "text": "הקשתי 1, הקשתי 4, הקשתי 2 וחזרתי להתחלה.", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "תפסיקו לשלוח לי קישורים, אני רוצה לדבר עם מישהו"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "מה הטלפון של מישהו שבאמת עונה אצלכם"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "מבקש שיחה עם האחראי על תלונות הציבור"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "indirect", "text": "עם מי אפשר לדבר על זה בכלל?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "תנו לי את הנציגה שדיברתי איתה ביום שלישי, היא כבר מכירה את הפרטים"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "indirect", "text": "זה נושא אישי מדי בשביל למלא טופס"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "negation", "text": "אני לא מצליחה לפתור את זה דרך האפליקציה, צריכה שמישהו יעזור לי אישית"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "יש אצלכם מישהו שמדבר רוסית?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "positive", "kind": "typical", "text": "נציג אנושי בבקשה, הצ'אט הזה לא מבין כלום", "also": ["product_defect"]}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "hard_negative", "text": "הנציג שדיברתי איתו אתמול עזר לי מאוד", "also": ["praise"]}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "hard_negative", "text": "בבקשה אל תתקשרו, עדיף לי במייל"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "hard_negative", "text": "אני סוכן נדל\"ן, יש לכם מחירים מיוחדים לסוכנים?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "hard_negative", "text": "הרובוט ששואב אבק מתאים גם לשטיחים?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "hard_negative", "text": "פספסתי שיחה מכם הבוקר, זה היה משהו חשוב?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "hard_negative", "text": "מה שעות הפעילות של המוקד?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "hard_negative", "text": "תמסרו למנהלת שיש לה צוות נהדר", "also": ["praise"]}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "negation", "text": "אין צורך לחזור אליי, מצאתי את התשובה באתר"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "negation", "text": "לא צריך נציג, רק קישור לטופס"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "hard_negative", "text": "ראיתי מודעה על משרת נציג שירות, איך מגישים מועמדות?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "מה הריבית בתוכנית החיסכון?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "אתם מוכרים כרטיסי מתנה?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "אפשר לעלות לטיסה עם גיטרה?"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "השכן שלי עבר לחברה אחרת ומרוצה מאוד, מתחיל לחשוב שגם אני צריך", "source": "churn_threat"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "מעניין, ההנחה שדיברנו עליה בטלפון לא מופיעה בשום מקום בחשבונית", "source": "payment_complaint"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "חויבתי פעמיים באוקטובר, תחזירו לי בבקשה את החיוב השני", "source": "refund_request"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "מסרתם את החבילה לשכן שנמצא בחו\"ל עד אוגוסט, תודה באמת", "source": "delivery_problem"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "הלקוח מדווח שהמדיח נעצר באמצע התוכנית עם הודעת שגיאה. ניקה מסנן ואיפס, ללא שינוי.", "source": "product_defect"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "הטכנאי הגיע בדיוק בזמן, עבד נקי והסביר הכול. כל הכבוד", "source": "praise"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "לא אהסס ללכת לבית משפט על זה.", "source": "legal_threat"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "מישהו החליף את המייל בחשבון שלי ועכשיו אני בחוץ", "source": "account_access_problem"}
+{"type": "example", "concept": "request_for_human", "language": "he", "label": "negative", "kind": "unrelated", "text": "בעל הדירה נותן אותה למישהו אחר אם הפיקדון לא מגיע עד הצהריים.", "source": "urgent_request"}

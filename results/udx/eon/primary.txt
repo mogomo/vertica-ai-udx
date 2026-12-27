@@ -1,0 +1,10 @@
+CREATE TABLE
+5000
+COMMIT
+node=node0001 pid=2149050 models=1 objects_ever=0 peak_running=2 blocks=2 rows=1621 Rss=96908 kB Pss=91691 kB Shared_Clean=6760 kB Private_Clean=46556 kB Private_Dirty=43592 kB Anonymous=43560 kB VmSize=490284 kB VmHWM=134520 kB Threads=4 
+node=node0002 pid=633721 models=1 objects_ever=0 peak_running=2 blocks=2 rows=1709 Rss=97880 kB Pss=92965 kB Shared_Clean=6800 kB Private_Clean=47196 kB Private_Dirty=43884 kB Anonymous=43852 kB VmSize=490280 kB VmHWM=135440 kB Threads=4 
+node=node0002 pid=633721 models=1 objects_ever=0 peak_running=2 blocks=2 rows=1709 Rss=97848 kB Pss=92933 kB Shared_Clean=6800 kB Private_Clean=47196 kB Private_Dirty=43852 kB Anonymous=43820 kB VmSize=490280 kB VmHWM=135440 kB Threads=4 
+node=node0003 pid=686299 models=1 objects_ever=0 peak_running=2 blocks=2 rows=1670 Rss=99500 kB Pss=94485 kB Shared_Clean=6940 kB Private_Clean=46740 kB Private_Dirty=45820 kB Anonymous=45788 kB VmSize=490280 kB VmHWM=136980 kB Threads=4 
+node=node0003 pid=686299 models=1 objects_ever=0 peak_running=2 blocks=2 rows=1670 Rss=99532 kB Pss=94517 kB Shared_Clean=6940 kB Private_Clean=46740 kB Private_Dirty=45852 kB Anonymous=45820 kB VmSize=490280 kB VmHWM=136980 kB Threads=4 
+node=node0001 pid=2149050 models=1 objects_ever=0 peak_running=2 blocks=2 rows=1621 Rss=96876 kB Pss=91659 kB Shared_Clean=6760 kB Private_Clean=46556 kB Private_Dirty=43560 kB Anonymous=43528 kB VmSize=490284 kB VmHWM=134520 kB Threads=4 
+Mem:          15761         921       10722          99        4117       14433

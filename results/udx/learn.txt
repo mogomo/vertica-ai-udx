@@ -1,0 +1,100 @@
+Tests of vai.learn, vai.predict, vai.matches and vai.suggest, 2026-12-27. W and E as in library.txt; model minilm, int8.
+Scripts: scripts/learn. Settings: C = 10, balanced class weights, threshold 0.5, vectors scaled to length 1.
+
+== (a) Against scikit-learn 1.10.0 (newton-cholesky, tol 1e-12), W. Largest difference of a probability, over the training rows and 500 others.
+   Real vectors: int8 minilm. Banking77 (B3_not_arrived, B1_fee) and ABCD (A4_shipping), a third of the examples positive.
+ok      A4_shipping:     200 examples, 1.0e-09; cv_f1 0.912
+ok      B1_fee:        1,000 examples, 3.5e-09; cv_f1 0.957
+ok      B3_not_arrived:  200 examples, 1.5e-09; cv_f1 0.831
+ok      small random set: 60 examples, 2.3e-09
+Every set: the same rule, byte for byte, for another order of the rows.
+
+== (c) End to end in SQL, W. Banking77, question B3_not_arrived, pool 6,348 rows, test half 6,354 rows (690 positive).
+   20 rows by vai.suggest(first), then 18 rounds of 10; the labels of the data set answer for the person.
+seed 1: 200 examples, 94 positive, cv_f1 0.788; test half: precision 0.881, recall 0.781, F1 0.8280
+seed 2: 200 examples, 94 positive, cv_f1 0.862; test half: precision 0.935, recall 0.751, F1 0.8328
+Python, int8, 5 seeds: 0.8485 0.8552 0.8202 0.8335 0.8261, mean 0.8367. The whole script, 13,072 embeddings included, took 13 s.
+
+== (d) Speed, W, exclusive CPU lock, one run each. 384 dimensions. learn: with the 5 folds of cv_f1.
+ 18:42:25 up 5 days,  1:49,  3 users,  load average: 0.95, 2.01, 3.39
+10
+learn, 200 examples (94 positive)
+200
+Time: First fetch (1 row): 68.089 ms. All rows formatted: 68.103 ms
+learn, 1,000 examples
+1000|111
+Time: First fetch (1 row): 487.340 ms. All rows formatted: 487.355 ms
+matches, 100,000 vectors, rule from a table
+9880
+Time: First fetch (1 row): 346.475 ms. All rows formatted: 346.503 ms
+plain read of the same vectors
+0
+Time: First fetch (1 row): 18.973 ms. All rows formatted: 18.984 ms
+suggest over 100,000 rows with predict
+10
+Time: First fetch (1 row): 472.338 ms. All rows formatted: 472.352 ms
+ 18:42:27 up 5 days,  1:49,  3 users,  load average: 0.95, 1.99, 3.37
+Before a change, matches took 2.6 to 2.9 s for the same query: the functions were declared RETURN_NULL_ON_NULL_INPUT. Without it 0.35 s.
+learn at its limit of 26,000 examples, random vectors: 3.7 to 4.3 s with half of them positive, 22 to 24 s with 1 of 200 positive (machine not reserved).
+
+== (e) One rule (seed 1, made on W), the first 2,000 texts of the test half, embedded on W and on E
+128 probabilities differ by more than 0.000001, 12 by more than 0.01, largest difference 0.045.
+Texts that change sides: 0 of 2,000. On W, 8 texts are within 0.01 of the threshold and 39 within 0.05. F1 on these texts 0.8112 on both.
+
+== W, tests/sql/learn.sh
+== minilm
+ok      learn: 70 examples, 14 positive, cv_f1 is there
+ok      matches: 70 of 70 right in the 7 other languages
+ok      GROUP BY on matches, with the rule from a table
+ok      matches is predict at the threshold; probabilities are from 0 to 1
+ok      the length of a vector does not matter
+ok      predict computes 1 / (1 + exp(-(bias + weights * unit vector)))
+ok      rows without a vector or a label do not count
+ok      NULL, and a vector without direction, give NULL
+ok      PARTITION BY learns one rule per group, the same as alone
+ok      several rules in one query
+ok      one class only
+ok      vectors of different models
+ok      a vector of zeros in learn
+ok      wrong dimensions
+ok      a rule cut off
+ok      a text that is no rule
+ok      suggest: 5 unsure, 2 high, 3 random, no row twice, none that is marked
+ok      suggest: the nearest to 0.5 and the highest
+ok      suggest: first round with a similarity
+ok      suggest: the same rows in every run and order
+ok      suggest: an id of type VARCHAR, rows with NULL are left out
+ok      suggest: a similarity without first
+ok      suggest: bad n
+ok      a canceled learn ends after 19 ms
+ok      a query after the cancel
+All learn tests passed.
+
+== E, tests/sql/learn.sh
+== minilm
+ok      learn: 70 examples, 14 positive, cv_f1 is there
+ok      matches: 70 of 70 right in the 7 other languages
+ok      GROUP BY on matches, with the rule from a table
+ok      matches is predict at the threshold; probabilities are from 0 to 1
+ok      the length of a vector does not matter
+ok      predict computes 1 / (1 + exp(-(bias + weights * unit vector)))
+ok      rows without a vector or a label do not count
+ok      NULL, and a vector without direction, give NULL
+ok      PARTITION BY learns one rule per group, the same as alone
+ok      several rules in one query
+ok      one class only
+ok      vectors of different models
+ok      a vector of zeros in learn
+ok      wrong dimensions
+ok      a rule cut off
+ok      a text that is no rule
+ok      suggest: 5 unsure, 2 high, 3 random, no row twice, none that is marked
+ok      suggest: the nearest to 0.5 and the highest
+ok      suggest: first round with a similarity
+ok      suggest: the same rows in every run and order
+ok      suggest: an id of type VARCHAR, rows with NULL are left out
+ok      suggest: a similarity without first
+ok      suggest: bad n
+ok      a canceled learn ends after 51 ms
+ok      a query after the cancel
+All learn tests passed.

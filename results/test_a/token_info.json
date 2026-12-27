@@ -1,0 +1,197 @@
+{
+ "eng_natural_token_percentiles_10_25_50_75_90_99": [
+  14,
+  26,
+  48,
+  75,
+  117,
+  317
+ ],
+ "eng_short_available": 13652,
+ "eng_medium_available": 7044,
+ "eng_long_available": 1083,
+ "heb_natural_token_percentiles_10_25_50_75_90_99": [
+  18,
+  33,
+  56,
+  92,
+  145,
+  370
+ ],
+ "heb_short_available": 7388,
+ "heb_medium_available": 6451,
+ "heb_long_available": 1020,
+ "token_counts": {
+  "paraphrase-multilingual-MiniLM-L12-v2": {
+   "short": {
+    "n": 2048,
+    "mean": 23.8,
+    "median": 24,
+    "min": 16,
+    "max": 32
+   },
+   "medium": {
+    "n": 2048,
+    "mean": 120.7,
+    "median": 118,
+    "min": 96,
+    "max": 160
+   },
+   "long": {
+    "n": 2044,
+    "mean": 334.5,
+    "median": 318,
+    "min": 256,
+    "max": 512
+   }
+  },
+  "multilingual-e5-small": {
+   "short": {
+    "n": 2048,
+    "mean": 25.8,
+    "median": 26,
+    "min": 18,
+    "max": 34
+   },
+   "medium": {
+    "n": 2048,
+    "mean": 122.7,
+    "median": 120,
+    "min": 98,
+    "max": 162
+   },
+   "long": {
+    "n": 2044,
+    "mean": 336.5,
+    "median": 320,
+    "min": 258,
+    "max": 512
+   }
+  },
+  "granite-embedding-97m-multilingual-r2": {
+   "short": {
+    "n": 2048,
+    "mean": 24.7,
+    "median": 24,
+    "min": 10,
+    "max": 47
+   },
+   "medium": {
+    "n": 2048,
+    "mean": 123.1,
+    "median": 120,
+    "min": 71,
+    "max": 202
+   },
+   "long": {
+    "n": 2044,
+    "mean": 337.9,
+    "median": 326,
+    "min": 183,
+    "max": 512
+   }
+  },
+  "mmarco-mMiniLMv2-L12-H384-v1": {
+   "short": {
+    "n": 2048,
+    "mean": 38.4,
+    "median": 38,
+    "min": 22,
+    "max": 111
+   },
+   "medium": {
+    "n": 2048,
+    "mean": 135.2,
+    "median": 132,
+    "min": 101,
+    "max": 230
+   },
+   "long": {
+    "n": 2044,
+    "mean": 348.9,
+    "median": 334,
+    "min": 263,
+    "max": 512
+   }
+  },
+  "multilingual-reranker-small": {
+   "short": {
+    "n": 2048,
+    "mean": 40.9,
+    "median": 40,
+    "min": 15,
+    "max": 148
+   },
+   "medium": {
+    "n": 2048,
+    "mean": 147.0,
+    "median": 143,
+    "min": 81,
+    "max": 299
+   },
+   "long": {
+    "n": 2044,
+    "mean": 373.9,
+    "median": 370,
+    "min": 204,
+    "max": 512
+   }
+  },
+  "potion-multilingual-128M": {
+   "short": {
+    "n": 2048,
+    "mean": 21.1,
+    "median": 21,
+    "min": 9,
+    "max": 37
+   },
+   "medium": {
+    "n": 2048,
+    "mean": 112.7,
+    "median": 110,
+    "min": 75,
+    "max": 185
+   },
+   "long": {
+    "n": 2044,
+    "mean": 316.1,
+    "median": 301,
+    "min": 211,
+    "max": 512
+   }
+  },
+  "potion-base-8M": {
+   "short": {
+    "n": 2048,
+    "mean": 36.6,
+    "median": 29,
+    "min": 7,
+    "max": 104
+   },
+   "medium": {
+    "n": 2048,
+    "mean": 205.5,
+    "median": 158,
+    "min": 69,
+    "max": 446
+   },
+   "long": {
+    "n": 2044,
+    "mean": 405.7,
+    "median": 494,
+    "min": 203,
+    "max": 512
+   }
+  }
+ },
+ "quality_sizes": {
+  "stsb_a": 1379,
+  "stsb_b": 1379,
+  "bele_eng_q": 900,
+  "bele_eng_d": 488,
+  "bele_heb_q": 900,
+  "bele_heb_d": 488,
+  "webfaq_heb_q": 3896,
+  "webfaq_heb_d": 10000
+ }
+}

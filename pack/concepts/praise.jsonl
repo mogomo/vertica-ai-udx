@@ -1,0 +1,178 @@
+{"type": "concept", "concept": "praise", "version": "0.1.0", "industry": "customer support", "definition": "The customer expresses real satisfaction or thanks for a product, a service or a member of staff.", "included": ["direct praise and thanks for something that was done", "indirect praise (I have told half of the office about you)", "praise built with a negation (nothing to complain about)"], "not_included": ["polite phrases such as thanks in advance", "sarcasm", "praise for a competitor, or for how things used to be", "a neutral or lukewarm opinion"], "open_borders": ["a message with both praise and a complaint", "short thanks after a solved case (thanks, it works now)"], "languages": ["en", "he"], "license": "MIT", "origin": "synthetic examples written for this project"}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Best customer service I've ever had."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Thank you so much, the agent solved in five minutes what I'd been fighting with for a week."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "I love the new version, everything is where I expect it to be."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "My grandmother set it up on her own. That says it all."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "I've already told half of the office about you."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "quick, friendly, problem solved. 10/10"}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "The courier carried a 30 kilo box up four floors with a smile. Please pass on my thanks."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Just wanted to say that the staff in the branch near the station are wonderful."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "negation", "text": "I have nothing to complain about, and I'm a person who complains a lot."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "negation", "text": "Never had such a comfortable flight."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "negation", "text": "You couldn't have done it better."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Customer called to compliment the technician: on time, clean work, explained everything."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "I was sceptical about moving our whole accounting to your software. Six months later the month-end closing takes one day instead of four, the team is relaxed, and your support answers before I finish my coffee. Thank you, really."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "Ordered at noon, wearing them at breakfast the next day. Wow."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "The hotel was spotless and the breakfast was the best of the whole trip."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Great job on the redesign of the banking app!"}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "Finally a company that picks up the phone."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "Looks like I'll be shopping here for the next ten years."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "You guys rock, thx for the fast help"}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "My order was packed with so much care, even a handwritten card inside. It made my day."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "I would like to commend your colleague from the night shift. My wallet was stolen abroad, I was in panic, and she stayed on the line until everything was blocked and I had calmed down."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Fantastic coffee machine. Quiet, fast, easy to clean."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "If only every company worked the way you do."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Smooth check-in, kind crew, landed ten minutes early. Well done."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "This is by far the most reliable internet we have had in this village."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "I came to return the shoes and left with two more pairs, your saleswoman is that good."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Excellent product, does exactly what the box says."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Five stars from me and from my kids."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Your tutorial videos are clear and to the point, I learned more in an hour than in the whole course I paid for elsewhere."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "The old mixer lasted 22 years, so of course I bought another one from you."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "negation", "text": "It wasn't cheap, but it's worth every cent."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Chat closing note: user very satisfied, rated the conversation 5, wrote \"you saved my presentation\"."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "I'm impressed. Reported the bug on Monday, fixed on Tuesday."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Big thanks to the driver who turned back because he noticed I had forgotten my bag."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "The mortgage adviser was patient and honest, and explained every number until we understood it."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "I didn't think a call to an insurance company could make me smile."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "so happy with the tent, survived a storm without a drop inside"}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Lovely people, lovely shop, see you soon!"}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Thanks to your quick replacement the wedding went ahead with music. We are very grateful."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "The new search is brilliant, I find old invoices in seconds now."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "Where have you been all my life? This app saves me an hour a day."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "We have worked with many suppliers and you are the only one who always delivers what was promised."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Really pleased with the quality of the fabric, and the colour is even nicer than in the pictures."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "What a pleasant surprise: you noticed I was on the wrong plan and moved me to a cheaper one by yourselves."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "Please give the lady who answered my call a raise."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "The kids' club was amazing, our son didn't want to go home."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Super easy to install, worked the first time."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "I appreciate how honest you were about the delay. It's rare and it keeps me as a customer."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "negation", "text": "There wasn't a single thing I would change about our stay."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "Three moves, two countries, one bank. I wouldn't still be here if you weren't doing it right."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Good service as always."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Your training last week was excellent, the examples came from our own daily work and nobody looked at the clock."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "very good app, simple and fast, my dad uses it too and he hates phones"}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Compliments to the kitchen, the gluten-free menu was outstanding."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "You turned an awful day into a good one. Thank you for finding my daughter's teddy bear on the train."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "My colleagues are jealous of my new chair."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Your documentation is a pleasure to read."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "indirect", "text": "I hung up and thought: that is how it should be done."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "The fibre installation team was fantastic, no mess, no drama, and the speed is exactly what I pay for."}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "Perfect fit, great price, delivered on time. What more could I want?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "positive", "kind": "typical", "text": "I had low expectations of the budget room and was very positively surprised."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Thanks in advance for your help."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Great, another update that breaks everything.", "also": ["product_defect"]}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Wonderful service, my parcel has only been lost twice this month.", "also": ["delivery_problem"]}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Thank you for contacting me. My customer number is in the subject line, what else do you need?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Please rate which of the two phones is better for older people."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I hoped it would be great. It isn't."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Good morning, I'd like to order twenty more licences."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Congratulations, you managed to spell my name wrong three times in one letter."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "How do I leave a review for the driver?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Your competitor has a really excellent app, why can't you build something like that?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Thanks for nothing."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "The reviews say this vacuum is fantastic. Is that also true for pet hair?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "My thanks for the information. I'll think about it and call back."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "It used to be a great airline."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Nice idea, poor execution."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Thank you for the reply, but I still want my money back.", "also": ["refund_request"]}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I like the blue one, is it in stock?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Super. Forty minutes of music and then the line went dead.", "also": ["product_defect"]}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Is there a loyalty bonus for good customers?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Please say thank you to nobody, because nobody helped me."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "Best regards from the whole team, and please find the signed form attached."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "I'd love to know when somebody will finally answer my email.", "also": ["request_for_human"]}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "The advert promised excellent sound and fast delivery, so I'd like to know more before I buy."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "hard_negative", "text": "It's okay, I guess. Does the job."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "negation", "text": "I'm not happy with the way this was handled."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "negation", "text": "This was not a good experience, for me or for my family."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "negation", "text": "I can't say anything good about the new menu."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "negation", "text": "Your support isn't as helpful as you claim in the advert."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "negation", "text": "I wouldn't recommend this hotel to anyone."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "negation", "text": "Never seen such a badly written manual."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "How do I change the language of the website?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Can I get a second key for the safe deposit box?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "I would like to order a catalogue by post."}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "What documents do I need for a car loan?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Does the train stop at the airport?"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "need the serial number format for model 7, where is it printed"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "When exactly does my contract end? I don't want it to roll over for another year.", "source": "churn_threat"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Just so you know, your rival has a shop opening next to my house and their welcome bonus looks good.", "source": "churn_threat"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Don't bother sending me a renewal offer, I'm not staying.", "source": "churn_threat"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Do you ship to islands?", "source": "churn_threat"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "I sent the transfer on time, you booked it to the wrong customer number and now I get reminders.", "source": "payment_complaint"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Could somebody walk me through how 19.99 became 34.50?", "source": "payment_complaint"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "I paid the bill on the 3rd and got a late payment penalty on the 5th. I have the confirmation in front of me.", "source": "payment_complaint"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Please tell me where I can find the user manual in German.", "source": "payment_complaint"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "I'd rather have the money than wait another month for the sofa.", "source": "refund_request"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Could you refund the shipping cost? I paid for next day and it took a week.", "source": "refund_request"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "I overpaid my credit card by 300. Please send the extra back to my checking account.", "source": "refund_request"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Could I have a window seat, please?", "source": "refund_request"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Customer says courier threw parcel over the fence into a puddle, box and contents wet.", "source": "delivery_problem"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Your courier marked the parcel as refused. I refused nothing, I wasn't even contacted.", "source": "delivery_problem"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Wrong item in the box. I ordered a coffee grinder and received a hair dryer.", "source": "delivery_problem"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Can I connect the headphones to two devices at the same time?", "source": "delivery_problem"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "calendar sync stopped working since tuesday, reinstalling did not help", "source": "product_defect"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "When I press save, the program freezes for a minute and then half of what I typed is gone. This happens on two different computers, with and without the antivirus, and only since the new version was installed. I have attached the log.", "source": "product_defect"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "The paint peeled off after one wash. Not what I expect from a pan at this price.", "source": "product_defect"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "What's the weather usually like at the resort in October?", "source": "product_defect"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "I won't hesitate to go to court over this.", "source": "legal_threat"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "the law says 2 years warranty. repair it or i go to the consumer court", "source": "legal_threat"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Sort this out or I'll sue.", "source": "legal_threat"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Can you hold the yellow lamp for me until Saturday?", "source": "legal_threat"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "The chat window says \"I did not understand\" to everything I write.", "source": "request_for_human"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Please have somebody call me back this afternoon.", "source": "request_for_human"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Escalate this to a supervisor, please.", "source": "request_for_human"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Do you sell gift cards?", "source": "request_for_human"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "My boarding pass is in the app and the app won't let me sign in.", "source": "account_access_problem"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "I bought the software, but the activation page rejects my licence login.", "source": "account_access_problem"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Every bus and traffic light clicked, and still it doesn't believe I'm human.", "source": "account_access_problem"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "looking for a gift for a 10 yr old, any ideas", "source": "account_access_problem"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Our old router died this morning and the whole clinic is offline, patients are waiting.", "source": "urgent_request"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "Please answer as soon as possible, my flight leaves in three hours.", "source": "urgent_request"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "High priority. All 300 users are locked out since 8 am.", "source": "urgent_request"}
+{"type": "example", "concept": "praise", "language": "en", "label": "negative", "kind": "unrelated", "text": "I would like to change my newsletter from weekly to monthly.", "source": "urgent_request"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "שירות מעולה, תודה רבה!"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "הנציגה פתרה לי בחמש דקות משהו שאני נלחם בו שבוע. אלופה"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "indirect", "text": "סבתא שלי התקינה את זה לבד, זה אומר הכול."}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "רציתי לפרגן לצוות בסניף, אנשים מקסימים וסבלניים"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "negation", "text": "אין לי שום תלונה, ואני אחד שמתלונן הרבה."}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "מכונת קפה מדהימה, שקטה ומהירה וקל לנקות"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "indirect", "text": "כבר המלצתי עליכם לחצי משרד"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "המשלוח הגיע תוך יום, ארוז יפה, עם פתק אישי. עשיתם לי את היום"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "indirect", "text": "סוף סוף חברה שעונה לטלפון."}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "הטכנאי הגיע בדיוק בזמן, עבד נקי והסביר הכול. כל הכבוד"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "המלון היה נקי ומטופח וארוחת הבוקר הייתה הכי טובה בכל הטיול"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "negation", "text": "לא הייתי משנה שום דבר בחופשה הזאת, היה מושלם."}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "הלקוח התקשר להודות לנציגה ממשמרת הלילה, מאוד מרוצה מהטיפול."}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "indirect", "text": "באתי להחזיר נעליים ויצאתי עם עוד שני זוגות, המוכרת שלכם תותחית"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "האפליקציה החדשה של הבנק פשוט תענוג, סחטיין"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "יועצת המשכנתאות הייתה סבלנית וכנה, הסבירה לנו כל מספר עד שהבנו. יצאנו עם הרגשה טובה ועם תנאים טובים."}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "indirect", "text": "מגיע לבחור שענה לי העלאה במשכורת"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "אחלה מוצר, עושה בדיוק מה שהבטיחו"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "מרוצה מאוד מהאיכות, הצבע אפילו יותר יפה מבתמונה"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "negation", "text": "לא זול, אבל שווה כל שקל"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "typical", "text": "תודה ענקית לנהג שחזר במיוחד כי שכחתי את התיק"}
+{"type": "example", "concept": "praise", "language": "he", "label": "positive", "kind": "indirect", "text": "הלוואי שכל החברות היו עובדות כמוכם"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "hard_negative", "text": "תודה מראש על העזרה"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "hard_negative", "text": "יופי, עוד עדכון שמקלקל את הכול", "also": ["product_defect"]}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "hard_negative", "text": "שירות נפלא, החבילה הלכה לאיבוד רק פעמיים החודש", "also": ["delivery_problem"]}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "hard_negative", "text": "תודה על כלום"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "hard_negative", "text": "פעם זו הייתה חברת תעופה מצוינת."}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "hard_negative", "text": "איך משאירים ביקורת על השליח?"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "hard_negative", "text": "קראתי שהשואב הזה מעולה, הוא מתאים גם לשיער של כלבים?"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "negation", "text": "אני לא מרוצה מהדרך שבה טיפלתם בי"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "negation", "text": "לא הייתי ממליץ על המלון הזה לאף אחד."}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "hard_negative", "text": "בסדר, עושה את העבודה, לא יותר מזה"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "איך משנים שפה באתר?"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "אילו מסמכים צריך בשביל הלוואה לרכב?"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "הרכבת עוצרת בשדה התעופה?"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "קיבלתי הצעה מהמתחרים שלכם, חצי מחיר על אותה חבילה. מה יש לכם להגיד?", "source": "churn_threat"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "איך טלפון שהיה כבוי חודש שלם מגיע לחשבון כזה?", "source": "payment_complaint"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "לא השתמשתי אפילו יום אחד במנוי, אבקש לקבל את התשלום חזרה.", "source": "refund_request"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "המשלוח מהסופר איחר בשעתיים וכל הקפואים הפשירו", "source": "delivery_problem"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "אוזנייה שמאל לא עובדת, ניסיתי עם שלושה טלפונים", "source": "product_defect"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "אח שלי עורך דין והוא קרא את החוזה שלכם בעניין רב.", "source": "legal_threat"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "מה הטלפון של מישהו שבאמת עונה אצלכם", "source": "request_for_human"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "הטלפון שלי נגנב וקודי הכניסה נשלחים אליו.", "source": "account_access_problem"}
+{"type": "example", "concept": "praise", "language": "he", "label": "negative", "kind": "unrelated", "text": "תענו לי בהקדם, הטיסה בעוד שלוש שעות", "source": "urgent_request"}

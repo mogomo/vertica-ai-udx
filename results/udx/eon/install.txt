@@ -1,0 +1,29 @@
+Timing is on.
+CREATE SCHEMA
+Time: First fetch (0 rows): 37.692 ms. All rows formatted: 37.705 ms
+CREATE LIBRARY
+Time: First fetch (0 rows): 6182.971 ms. All rows formatted: 6182.981 ms
+CREATE FUNCTION
+Time: First fetch (0 rows): 12.284 ms. All rows formatted: 12.296 ms
+CREATE FUNCTION
+Time: First fetch (0 rows): 9.633 ms. All rows formatted: 9.644 ms
+CREATE FUNCTION
+Time: First fetch (0 rows): 31.540 ms. All rows formatted: 31.563 ms
+CREATE FUNCTION
+Time: First fetch (0 rows): 10.062 ms. All rows formatted: 10.070 ms
+CREATE FUNCTION
+Time: First fetch (0 rows): 10.013 ms. All rows formatted: 10.024 ms
+CREATE FUNCTION
+Time: First fetch (0 rows): 9.951 ms. All rows formatted: 9.963 ms
+CREATE FUNCTION
+Time: First fetch (0 rows): 10.344 ms. All rows formatted: 10.354 ms
+CREATE TRANSFORM FUNCTION
+Time: First fetch (0 rows): 9.884 ms. All rows formatted: 9.895 ms
+CREATE TRANSFORM FUNCTION
+Time: First fetch (0 rows): 9.781 ms. All rows formatted: 9.792 ms
+CREATE TRANSFORM FUNCTION
+Time: First fetch (0 rows): 9.780 ms. All rows formatted: 9.788 ms
+CREATE TRANSFORM FUNCTION
+Time: First fetch (0 rows): 9.533 ms. All rows formatted: 9.544 ms
+CREATE TRANSFORM FUNCTION
+Time: First fetch (0 rows): 11.330 ms. All rows formatted: 11.342 ms

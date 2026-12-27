@@ -1,0 +1,48 @@
+Output of the interactive tests, 2026-12-27, Vertica 26.4.0-0, single node, 22 threads. Not made under an exclusive machine lock unless stated.
+
+== correctness
+ids in, 10 texts, fp32, batch 32 and batch 1:  max abs diff 1.19e-07  min cosine 1.0000000   (UDSF, UDTF, exploder)
+ids in, 10 texts, int8 qint8, batch 1:         max abs diff 9.22e-08  min cosine 1.0000000
+ids in, 10 texts, int8 qint8, batch 32:        max abs diff 1.20e-01  min cosine 0.9797829
+ids in, 10 texts, int8 quint8_avx2, batch 32:  max abs diff 1.15e-01  min cosine 0.9905947
+text in, 2000 texts, UDSF int8 batch 1:        max abs diff 1.19e-07  min cosine 0.9999999  rows with cosine < 0.99999: 0
+text in, 2000 texts, UDTF int8 batch 1:        max abs diff 1.19e-07  min cosine 0.9999999  rows with cosine < 0.99999: 0
+text in, 2000 texts, UDTF int8 batch 32:       max abs diff 2.00e-01  min cosine 0.9665278  rows with cosine < 0.99999: 1999
+text in, 2000 texts, UDTF fp32 batch 32:       max abs diff 1.19e-07  min cosine 0.9999999  rows with cosine < 0.99999: 0
+
+== instances, 100,000 rows (probet, PARTITION BEST) by declared memory
+mem_mb=1: 16   mem_mb=64: 14   mem_mb=512: 3   mem_mb=2000: 1
+grouped by node with several COUNT(DISTINCT): 2 (first run), 9 9 9 (three later runs, sleep 200 ms)
+PARTITION BY MOD(id,22): 4 instances. PARTITION NODES / ROW / OVER(): 1 instance, 1 call, 100000 rows
+three sessions at once: 14, 14, 14
+scalar function, peak threads: 1 for INSERT SELECT, WHERE, MAX, GROUP BY, join (tables with 1 and 10 containers, 100,000 and 1,000,000 rows); 14 above a ROW_NUMBER() OVER(PARTITION BY MOD(id,16))
+rows per block: INT or ARRAY[INT,64] 512; VARCHAR(200) 512; VARCHAR(65000) 32; LONG VARCHAR(1000000) 2
+
+== limits
+processBlock sleeping 70 s: ERROR 8092: Failure in UDx RPC call InvokeProcessBlock() in User Defined Object [probe]: timed out in receiving a UDx message
+processPartition sleeping 70 s: returned after 70041 ms
+declared 60000 MB: ERROR 3587: Insufficient resources to execute plan on pool sysquery [Request Too Large:Memory(KB) Exceeded: Requested = 61465766, Free = 54428057]
+reserved for the statement: declared 64 MB: 93824 KB, declared 1000 MB: 1052288 KB
+result arrays: 384, 1024, 8125, 8126, 20000, 100000 elements returned
+
+== memory after 1,000 texts, one thread, kB
+fp32 one file:                 Private_Dirty=583376 Private_Clean=3564   VmHWM=876756
+fp32 external:                 Private_Dirty=248856 Private_Clean=121452 VmHWM=415084
+fp32 external, no prepacking:  Private_Dirty=33808  Private_Clean=309260 VmHWM=430968
+int8 one file:                 Private_Dirty=197196 Private_Clean=23904  VmHWM=260740
+int8 external:                 Private_Dirty=77464  Private_Clean=103648 VmHWM=226524
+three sessions at once, int8 external: Private_Dirty=77316 77440 82512; Shared_Clean=111888 111880 7900 (the last one started or ended alone)
+three sessions at once, int8 one file: Private_Dirty=202176 201152 202140
+
+== cancel, fp32, interrupted after 6 s, seconds until the client had the error
+UDTF batch 1024 callback on: 0.06, 0.01    callback off: 1.47    batch 32 callback off: 0.3
+UDSF batch 512 callback on: 1.64, 1.84     callback off: 1.14    batch 32 callback on: 2.01
+log lines of the callback: scalar function 0, transform function 1. After every cancel: new pid, models=0
+
+== rules
+learn on 200 rows: 76.9 ms, on 2,000 rows: 612 ms (whole statement). Rule text: 4893 and 4816 bytes
+LOGISTIC_REG, array column: ERROR 11650 ... Unsupported column type [Array[Float, 384]] for column [v]
+LOGISTIC_REG, 384 columns, 200 rows: Not enough number of appropriate samples to run the algorithm
+LOGISTIC_REG, 384 columns, 2,000 rows: Newton 1954 ms, 9 iterations; BFGS 30189 ms, not converged after 100 iterations
+score against DOT_PRODUCT formula: largest difference 2.72004641033163e-15
+predicate order, 100,000 rows: id < 500 -> 2036 rows reach the function; MOD(id,100) = 1 -> 2521 rows

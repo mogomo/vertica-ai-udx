@@ -1,0 +1,43 @@
+{
+ "model": "minilm",
+ "mean": {
+  "minilm": 80.83,
+  "granite": 82.2,
+  "minilm_mean": 79.37,
+  "minilm_best": 80.25
+ },
+ "per_question": {
+  "minilm": {
+   "D1_credit": 97.1,
+   "D2_travel": 95.2,
+   "D3_subscription": 92.5,
+   "D4_student_loan": 75.4,
+   "D5_vehicle_loan": 40.5,
+   "D6_get_card": 84.3
+  },
+  "granite": {
+   "D1_credit": 98.3,
+   "D2_travel": 90.9,
+   "D3_subscription": 94.3,
+   "D4_student_loan": 69.9,
+   "D5_vehicle_loan": 55.3,
+   "D6_get_card": 84.5
+  },
+  "minilm_mean": {
+   "D1_credit": 97.1,
+   "D2_travel": 95.2,
+   "D3_subscription": 90.8,
+   "D4_student_loan": 68.9,
+   "D5_vehicle_loan": 39.9,
+   "D6_get_card": 84.3
+  },
+  "minilm_best": {
+   "D1_credit": 97.1,
+   "D2_travel": 95.2,
+   "D3_subscription": 92.2,
+   "D4_student_loan": 67.1,
+   "D5_vehicle_loan": 45.6,
+   "D6_get_card": 84.3
+  }
+ }
+}

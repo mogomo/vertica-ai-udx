@@ -1,0 +1,148 @@
+Tests of the library (vai.embed, vai.embed_rows), 2026-12-27
+W: workstation, Intel Core Ultra 7 165H (AVX2, AVX-VNNI), Vertica 26.4.0-0, g++ 15.2
+E: Eon cluster, 5 nodes with 2 cores, Xeon Gold 6230R (AVX-512 with VNNI), RHEL 8.10, Vertica 26.3.0-2, g++ 8.5
+Model minilm: paraphrase-multilingual-MiniLM-L12-v2, int8, one text per call, at most 128 tokens. ONNX Runtime 1.32.0.
+Reference: 200 texts in 14 languages, Hugging Face tokenizers 0.23.3 and ONNX Runtime in Python on W.
+
+== Throughput on W. One run, CPU lock held, load average at the start 4.4 from earlier work (falling), 22 threads.
+   100,000 short support texts, about 60 bytes, English, German, French and Hebrew mixed. Vectors computed and counted, not stored.
+   embed_rows: 100,000 texts in 51.26 s = 1,951 texts/s. embed: 10,000 texts in 35.64 s = 281 texts/s. One query text in a warm session: 11 ms.
+ 17:30:19 up 5 days, 37 min,  3 users,  load average: 4.44, 5.67, 7.51
+f
+embed_rows, 100,000 texts
+100000
+Time: First fetch (1 row): 51263.708 ms. All rows formatted: 51263.736 ms
+embed, 10,000 texts
+10000
+Time: First fetch (1 row): 35639.940 ms. All rows formatted: 35639.959 ms
+one query text, second call in the session
+f
+Time: First fetch (1 row): 11.410 ms. All rows formatted: 11.427 ms
+ 17:31:46 up 5 days, 38 min,  3 users,  load average: 5.61, 6.29, 7.59
+
+== Same vectors as Python, other models on W (test_engine and tests/sql/run.sh)
+minilm-fp32 (batches of 8): 200 of 200, largest difference 1.6e-07. e5-small (512 tokens, prefix, normalized): 200 of 200, 6.5e-08.
+minilm with cls pooling, normalized, with a prefix (only to test the settings): 200 of 200, 1.1e-07.
+granite-embedding-97m-multilingual-r2: refused by our tokenizer, model type BPE.
+
+== E: 27 of 200 int8 vectors differ from W. The same program file, built on E and run on W: 200 of 200.
+
+== W engine
+g++ -std=c++17 -g -O3 -Wall -pthread -isystem third_party/onnxruntime/include -I src/engine -I src/tokenizer -o build/test_engine tests/engine/test_engine.cpp src/engine/embedder.cpp src/engine/model_info.cpp src/engine/onnx_model.cpp src/tokenizer/tokenizer.cpp src/tokenizer/compile.cpp src/tokenizer/json.cpp src/tokenizer/unicode.cpp -ldl
+make -C tests/tokenizer test
+make[1]: Entering directory 'tests/tokenizer'
+golden         ok 0.0 s
+api            ok 0.0 s
+invalid utf-8  ok 0.0 s
+random input   ok 0.1 s
+long input     ok 3.0 s
+threads        ok 0.0 s
+damaged file   ok 0.7 s
+bad json       ok 0.6 s
+mapped file    ok 0.0 s
+all tests passed
+golden         ok 0.1 s
+api            ok 0.0 s
+invalid utf-8  ok 0.0 s
+random input   ok 0.5 s
+long input     ok 22.1 s
+threads        ok 0.1 s
+damaged file   ok 3.4 s
+bad json       ok 2.4 s
+mapped file    ok 0.0 s
+all tests passed
+make[1]: Leaving directory 'tests/tokenizer'
+ok      no runtime: the ONNX Runtime library is missing or not readable: /no/libonnxruntime.so.1
+ok      no description: model description third_party/models/test_QK0dQT/bad.model: cannot be read
+ok      unknown key: model description third_party/models/test_QK0dQT/bad.model: unknown key colour
+ok      missing key: model description third_party/models/test_QK0dQT/bad.model: the key dimensions is missing
+ok      no tokenizer: cannot load the tokenizer third_party/models/test_QK0dQT/bad.tok: tokenizer: cannot read third_party/models/test_QK0dQT/bad.tok
+ok      no model: the model file is missing or not readable: third_party/models/test_QK0dQT/bad.onnx
+ok      damaged model: cannot load the model third_party/models/test_QK0dQT/bad.onnx: Load model from third_party/models/test_QK0dQT/bad.onnx failed:Protobuf parsing failed.
+ok      no weights: cannot load the model third_party/models/test_QK0dQT/bad.onnx: External data path validation failed for initializer: embeddings.LayerNorm.weight. Error: tensorprotoutils.cc:619 ValidateExternalDataPathFromDir External data path does not exist: "third_party/models/test_QK0dQT/minilm.onnx.data"
+ok      weights cut off: cannot load the model third_party/models/test_QK0dQT/bad.onnx: Deserialize tensor embeddings.LayerNorm.weight failed.tensorprotoutils.cc:2201 GetExtDataFromTensorProto External initializer: embeddings.LayerNorm.weight offset: 0 size to read: 1536 given file_length: 5 are out of bounds or can not be read in full.
+ok      wrong dimensions: the model bad has 384 dimensions, its description says 100
+ok      a good load after failed ones 
+ok      minilm: 200 of 200 vectors as the reference; largest difference 1.5e-07, lowest cosine 1.000000
+ok      one model per process
+ok      too many tokens: max_tokens must be from 1 to 128 for the model minilm
+ok      max_tokens cuts
+ok      8 threads give the same bits
+ok      Stop ends a running call after 0.000 s
+All engine tests passed.
+
+== W SQL
+tests/sql/run.sh
+== minilm, 384 dimensions
+ok      embed_rows: 200 texts, 200 as the reference, lowest cosine 1.000000
+ok      embed gives the same vectors as embed_rows
+ok      NULL gives NULL, an empty text gives a vector
+ok      embed_rows keeps rows with a NULL text or id
+ok      max_tokens cuts the text
+ok      id of type INT
+ok      id of type VARCHAR
+ok      id of type UUID
+ok      id of type NUMERIC
+ok      id of type FLOAT
+ok      id of type DATE
+ok      id of type TIMESTAMPTZ
+ok      id of type BOOLEAN
+ok      id of type CHAR
+ok      id of type VARBINARY
+ok      a DEFAULT column embeds new rows (INSERT, COPY)
+ok      unknown model
+ok      max_tokens too large
+ok      embed_rows with one argument
+ok      embed_rows with a number as text
+ok      embed_rows with an array as id
+ok      cancel ends the query after 59 ms
+ok      a query after the cancel
+All SQL tests passed.
+
+== E engine
+ok      no runtime: the ONNX Runtime library is missing or not readable: /no/libonnxruntime.so.1
+ok      no description: model description third_party/models/test_5vkZ5X/bad.model: cannot be read
+ok      unknown key: model description third_party/models/test_5vkZ5X/bad.model: unknown key colour
+ok      missing key: model description third_party/models/test_5vkZ5X/bad.model: the key dimensions is missing
+ok      no tokenizer: cannot load the tokenizer third_party/models/test_5vkZ5X/bad.tok: tokenizer: cannot read third_party/models/test_5vkZ5X/bad.tok
+ok      no model: the model file is missing or not readable: third_party/models/test_5vkZ5X/bad.onnx
+ok      damaged model: cannot load the model third_party/models/test_5vkZ5X/bad.onnx: Load model from third_party/models/test_5vkZ5X/bad.onnx failed:Protobuf parsing failed.
+ok      no weights: cannot load the model third_party/models/test_5vkZ5X/bad.onnx: External data path validation failed for initializer: embeddings.LayerNorm.weight. Error: tensorprotoutils.cc:619 ValidateExternalDataPathFromDir External data path does not exist: "third_party/models/test_5vkZ5X/minilm.onnx.data"
+ok      weights cut off: cannot load the model third_party/models/test_5vkZ5X/bad.onnx: Deserialize tensor embeddings.LayerNorm.weight failed.tensorprotoutils.cc:2201 GetExtDataFromTensorProto External initializer: embeddings.LayerNorm.weight offset: 0 size to read: 1536 given file_length: 5 are out of bounds or can not be read in full.
+ok      wrong dimensions: the model bad has 384 dimensions, its description says 100
+ok      a good load after failed ones 
+ok      minilm: 173 of 200 vectors as the reference; largest difference 5.7e-02, lowest cosine 0.995058
+ok      one model per process
+ok      too many tokens: max_tokens must be from 1 to 128 for the model minilm
+ok      max_tokens cuts
+ok      8 threads give the same bits
+ok      Stop ends a running call after 0.000 s
+All engine tests passed.
+
+== E SQL
+tests/sql/run.sh
+== minilm, 384 dimensions
+ok      embed_rows: 200 texts, 173 as the reference, lowest cosine 0.995058
+ok      embed gives the same vectors as embed_rows
+ok      NULL gives NULL, an empty text gives a vector
+ok      embed_rows keeps rows with a NULL text or id
+ok      max_tokens cuts the text
+ok      id of type INT
+ok      id of type VARCHAR
+ok      id of type UUID
+ok      id of type NUMERIC
+ok      id of type FLOAT
+ok      id of type DATE
+ok      id of type TIMESTAMPTZ
+ok      id of type BOOLEAN
+ok      id of type CHAR
+ok      id of type VARBINARY
+ok      a DEFAULT column embeds new rows (INSERT, COPY)
+ok      unknown model
+ok      max_tokens too large
+ok      embed_rows with one argument
+ok      embed_rows with a number as text
+ok      embed_rows with an array as id
+ok      cancel ends the query after 103 ms
+ok      a query after the cancel
+All SQL tests passed.

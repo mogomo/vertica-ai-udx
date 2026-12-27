@@ -1,0 +1,4 @@
+{"model": "fp32/model.onnx", "set": "banking", "categories": 10, "mean_tokens": 81.3, "parallel": 16, "texts": 500, "seconds": 10.27, "texts_per_s": 48.7, "load": 6.3251953125, "at": "2026-12-27 18:51:27"}
+{"model": "fp32/model.onnx", "set": "abcd", "categories": 10, "mean_tokens": 164.0, "parallel": 16, "texts": 233, "seconds": 10.68, "texts_per_s": 21.8, "load": 7.81298828125, "at": "2026-12-27 18:51:38"}
+{"model": "int8/model.onnx", "set": "banking", "categories": 10, "mean_tokens": 81.3, "parallel": 16, "texts": 866, "seconds": 10.12, "texts_per_s": 85.6, "load": 9.072265625, "at": "2026-12-27 18:51:49"}
+{"model": "int8/model.onnx", "set": "abcd", "categories": 10, "mean_tokens": 164.0, "parallel": 16, "texts": 393, "seconds": 10.37, "texts_per_s": 37.9, "load": 10.13818359375, "at": "2026-12-27 18:52:00"}

@@ -1,0 +1,33 @@
+{
+ "test rows": {
+  "cases": 800,
+  "different": 0,
+  "tokens_median": 69,
+  "tokens_max": 333,
+  "different_from_transformers_5": 0
+ },
+ "hand-made texts": {
+  "cases": 47,
+  "different": 0,
+  "tokens_median": 45,
+  "tokens_max": 8038
+ },
+ "every assigned character (155062)": {
+  "cases": 1551,
+  "different": 0,
+  "tokens_median": 616,
+  "tokens_max": 938
+ },
+ "random mixes": {
+  "cases": 20000,
+  "different": 1442,
+  "tokens_median": 46,
+  "tokens_max": 96
+ },
+ "random mixes, without Greek sigma": {
+  "cases": 20000,
+  "different": 0,
+  "tokens_median": 45,
+  "tokens_max": 107
+ }
+}

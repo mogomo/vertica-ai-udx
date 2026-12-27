@@ -1,0 +1,106 @@
+Tests of vai.rerank, 2026-12-27. W and E as in library.txt. Model multilingual-reranker-small, onnx/model_quantized.onnx (int8), one pair per call, max_tokens 512
+unless another number stands there. Belebele: the pairs of quality/rerank_sample.py, 150 questions per language, 488 passages.
+
+== Tokenizer (BPE, new), W, against tokenizers 0.23.3: tests/tokenizer/exact_test.py with RANDOM_TEXTS=40000. The tokenizer is compiled in 0.4 s to 20.8 MB.
+  corpus       max=0    special=1 pair=0 texts=200598   tokens=12894193   different=0
+  corpus       max=128  special=1 pair=0 texts=200598   tokens=6790114    different=0
+  code points  max=0    special=1 pair=0 texts=278016   tokens=22361788   different=0
+  random       max=0    special=1 pair=0 texts=40000    tokens=1805784    different=0
+  random       max=9    special=0 pair=0 texts=40000    tokens=344812     different=0
+  bad bytes    max=0    special=1 pair=0 texts=10000    tokens=295293     different=0
+  long         max=0    special=1 pair=0 texts=16       tokens=4897982    different=0
+  long         max=512  special=1 pair=0 texts=16       tokens=8192       different=0
+  pairs        max=33   special=1 pair=1 texts=30000    tokens=909132     different=0
+  pairs        max=64   special=1 pair=1 texts=30000    tokens=1475358    different=0
+  pairs        max=0    special=1 pair=1 texts=30000    tokens=3387384    different=0
+
+== Quality, W, everything in SQL (scripts/rerank/ndcg.sh): embed, the best 20 by COSINE_SIMILARITY, rerank. nDCG@10
+   lang   | questions | pairs | before | after
+ eng_Latn |       150 |  3000 |   84.7 |  96.3     quality/rerank_sample.py in Python: 85.5 and 96.3
+ heb_Hebr |       150 |  3000 |   66.2 |  82.1     quality/rerank_sample.py in Python: 65.8 and 82.8
+(In Python MiniLM ran with 32 bits, in SQL with int8, so the best 20 are not exactly the same.)
+6,000 pairs in one query, PARTITION BY MOD(HASH(id), 16), machine shared: 173 s.
+
+== Against Python, W: 367 of these pairs, picked by hash. Ids of the tokenizers package, outputs of ONNX Runtime 1.32.0
+ok      367 pairs, 367 with the ids of the reference
+ok      largest difference of an output 5.0e-08, of a score 5.0e-10
+SQL: 367 pairs, largest difference of a score 5.0e-10
+
+== Engine, W, the 99 pairs of tests/data/reference_rerank.txt.gz; also clean with the address and undefined behaviour sanitizers
+        loaded: 181 MB of its own
+ok      99 pairs, 99 with the ids of the reference
+ok      largest difference of an output 5.0e-09, of a score 4.9e-10
+        4 threads, 44.9 pairs/s; memory of its own: 181 MB before, 187 MB afterwards, all memory at most 454 MB
+ok      a long passage is cut: 64 tokens, score 0.762
+ok      the query is too long: it needs 10016 of 64 tokens, and 32 must be left for the passage. Use a shorter query, or a larger max_tokens (at most 1024)
+ok      the query is too long: 70000 bytes
+ok      the query is too long: it needs 34 of 64 tokens, and 32 must be left for the passage. Use a shorter query, or a larger max_tokens (at most 1024)
+ok      the same after an error
+ok      odd bytes
+ok      max_tokens too large
+ok      Stop ends a running call after 153 ms
+ok      too little memory
+ok      a missing model file
+All rerank tests passed.
+
+== SQL, W, tests/sql/rerank.sh
+ok      rerank: 99 pairs, largest difference of a score 0.0000000
+ok      NULL and blank texts give NULL, an id may be NULL
+ok      the id can be a VARCHAR, the texts LONG VARCHAR
+ok      a long passage is cut
+ok      a search: the best 5 by COSINE_SIMILARITY, then by rerank
+ok      max_tokens too large
+ok      a query that is too long
+ok      a missing passage
+ok      a number as query
+ok      a number as passage
+ok      a canceled rerank ends after 21 ms
+ok      a query after the cancel
+All rerank tests passed.
+
+== Speed in SQL, W, exclusive CPU lock (scripts/rerank/speed.sh). English, 121 tokens per pair on average (Hebrew 197). Each line one session; the first call loads the model
+MOD(HASH(id), 8), 20 rows: 879 ms  552 ms  555 ms
+MOD(HASH(id), 16), 20 rows: 801 ms  548 ms  505 ms
+MOD(HASH(id), 32), 20 rows: 903 ms  589 ms  576 ms
+MOD(HASH(id), 64), 20 rows: 774 ms  519 ms  642 ms
+id, 20 rows: 887 ms  620 ms  589 ms
+row number, 20 rows: 708 ms  464 ms  421 ms
+BEST, 20 rows: 2355 ms  2157 ms
+MOD(HASH(id), 16), 100 rows: 2783 ms  2213 ms  2100 ms
+MOD(HASH(id), 32), 100 rows: 2475 ms  2772 ms  2248 ms
+id, 100 rows: 2966 ms  2595 ms  1972 ms
+A whole search (embed the query, the best 20 of 488 stored vectors, rerank, ORDER BY), MOD(HASH(id), 32): 903 ms  654 ms  655 ms
+
+== The same model in Python, W, exclusive CPU lock (scripts/rerank/python_speed.py); the library: 7.5 pairs/s with 1 thread, 45 with 9, on all 367 pairs
+1.32.0 original 1 threads 9.7 pairs/s      (first 60 pairs only)
+1.32.0 split 1 threads 9.6 pairs/s         (first 60 pairs only)
+1.32.0 split, no arena 1 threads 9.7 pairs/s   (first 60 pairs only)
+1.32.0 original 9 threads 45.9 pairs/s
+1.32.0 split 9 threads 44.3 pairs/s
+quality/rerank_sample.py, English only (shorter texts), 40 questions, repeated right after this: 63.3 pairs/s with 9 threads. Its first run that day gave about 94; the reason is not known.
+
+== Memory of the fenced process, its own, W (scripts/rerank/memory.sh)
+OVER () rows 3 max_tokens 512: peak 273 MB, one second after the end 202 MB of its own
+OVER () rows 3 max_tokens 1024: peak 350 MB, one second after the end 182 MB of its own
+OVER (PARTITION BY MOD(HASH(id), 16)) rows 48 max_tokens 512: peak 555 MB, one second after the end 357 MB of its own
+OVER (PARTITION BY MOD(HASH(id), 16)) rows 48 max_tokens 1024: peak 943 MB, one second after the end 241 MB of its own
+
+== Other libraries after the change (shared code moved to src/engine/loading and src/udx/common), W:
+make test, make test_classify, make test_sql (embed, learn), make test_sql_classify: all passed.
+
+== E: g++ 8.5; the rerank library alone, without the main library (its test is left out then)
+available MB per node, before: 14381 14353 14141 14454 14479
+Ready: rerank (Apache-2.0)
+        loaded: 180 MB of its own
+ok      99 pairs, 99 with the ids of the reference
+ok      largest difference of an output 3.1e-06, of a score 5.0e-07
+        4 threads, 19.3 pairs/s; memory of its own: 180 MB before, 181 MB afterwards, all memory at most 678 MB
+All rerank tests passed.
+Installed: rerank, test score: 0.482
+ok      rerank: 99 pairs, largest difference of a score 0.0000005
+ok      a canceled rerank ends after 94 ms
+All rerank tests passed.        (tests/sql/rerank.sh, 11 checks)
+20 rows, about 120 tokens (estimate), PARTITION BY MOD(HASH(id), 16), first and second call of a session: 1447 ms  984 ms
+lowest available MB per node:
+14101 14049 13940 14454 14480
+make undeploy: all removed; 0 schemas, libraries and functions named vai%, 5 nodes up, the other two libraries still there.

@@ -1,0 +1,90 @@
+== dl/ort-x64/lib/libonnxruntime.so.1.32.0 EM_X86_64
+  need ld-linux-x86-64.so.2 {'GLIBC_': 'GLIBC_2.3'}
+  need libgcc_s.so.1 {'GCC_': 'GCC_4.3.0'}
+  need libm.so.6 {'GLIBC_': 'GLIBC_2.27'}
+  need libstdc++.so.6 {'CXXABI_': 'CXXABI_1.3.11', 'GLIBCXX_': 'GLIBCXX_3.4.22'}
+  need libdl.so.2 {'GLIBC_': 'GLIBC_2.2.5'}
+  need libc.so.6 {'GLIBC_': 'GLIBC_2.28'}
+  need libpthread.so.0 {'GLIBC_': 'GLIBC_2.3.4'}
+   DT_NEEDED libdl.so.2
+   DT_NEEDED librt.so.1
+   DT_NEEDED libpthread.so.0
+   DT_NEEDED libstdc++.so.6
+   DT_NEEDED libm.so.6
+   DT_NEEDED libgcc_s.so.1
+   DT_NEEDED libc.so.6
+   DT_NEEDED ld-linux-x86-64.so.2
+   DT_SONAME libonnxruntime.so.1
+   DT_RUNPATH $ORIGIN
+== dl/ort-aarch64/lib/libonnxruntime.so.1.32.0 EM_AARCH64
+  need ld-linux-aarch64.so.1 {'GLIBC_': 'GLIBC_2.17'}
+  need libdl.so.2 {'GLIBC_': 'GLIBC_2.17'}
+  need libgcc_s.so.1 {'GCC_': 'GCC_4.5.0'}
+  need libstdc++.so.6 {'CXXABI_': 'CXXABI_1.3.11', 'GLIBCXX_': 'GLIBCXX_3.4.22'}
+  need libpthread.so.0 {'GLIBC_': 'GLIBC_2.17'}
+  need libm.so.6 {'GLIBC_': 'GLIBC_2.27'}
+  need libc.so.6 {'GLIBC_': 'GLIBC_2.28'}
+   DT_NEEDED libdl.so.2
+   DT_NEEDED librt.so.1
+   DT_NEEDED libpthread.so.0
+   DT_NEEDED libstdc++.so.6
+   DT_NEEDED libm.so.6
+   DT_NEEDED libgcc_s.so.1
+   DT_NEEDED libc.so.6
+   DT_NEEDED ld-linux-aarch64.so.1
+   DT_SONAME libonnxruntime.so.1
+   DT_RUNPATH $ORIGIN
+== spike_gcc8/build/vai_spike.so EM_X86_64
+  need libgcc_s.so.1 {'GCC_': 'GCC_3.0'}
+  need libm.so.6 {'GLIBC_': 'GLIBC_2.2.5'}
+  need libdl.so.2 {'GLIBC_': 'GLIBC_2.2.5'}
+  need libc.so.6 {'GLIBC_': 'GLIBC_2.14'}
+  need libstdc++.so.6 {'GLIBCXX_': 'GLIBCXX_3.4.21', 'CXXABI_': 'CXXABI_1.3.9'}
+  need libpthread.so.0 {'GLIBC_': 'GLIBC_2.2.5'}
+   DT_NEEDED libdl.so.2
+   DT_NEEDED libstdc++.so.6
+   DT_NEEDED libm.so.6
+   DT_NEEDED libgcc_s.so.1
+   DT_NEEDED libpthread.so.0
+   DT_NEEDED libc.so.6
+== spike2/build/vai_spike.so EM_X86_64
+  need libm.so.6 {'GLIBC_': 'GLIBC_2.29'}
+  need libgcc_s.so.1 {'GCC_': 'GCC_3.0'}
+  need libc.so.6 {'GLIBC_': 'GLIBC_2.34'}
+  need libstdc++.so.6 {'GLIBCXX_': 'GLIBCXX_3.4.29', 'CXXABI_': 'CXXABI_1.3.9'}
+   DT_NEEDED libstdc++.so.6
+   DT_NEEDED libm.so.6
+   DT_NEEDED libgcc_s.so.1
+   DT_NEEDED libc.so.6
+dl/el/el8-aarch64-glibc.d/libc-2.28.so {'GLIBC_': 'GLIBC_2.28'}
+dl/el/el8-aarch64-glibc.d/libm-2.28.so {'GLIBC_': 'GLIBC_2.28'}
+dl/el/el8-aarch64-libstdc++.d/libstdc++.so.6.0.25 {'GLIBCXX_': 'GLIBCXX_3.4.25', 'CXXABI_': 'CXXABI_1.3.11'}
+dl/el/el8-x86_64-glibc.d/libc-2.28.so {'GLIBC_': 'GLIBC_2.28'}
+dl/el/el8-x86_64-glibc.d/libm-2.28.so {'GLIBC_': 'GLIBC_2.28'}
+dl/el/el8-x86_64-libstdc++.d/libstdc++.so.6.0.25 {'GLIBCXX_': 'GLIBCXX_3.4.25', 'CXXABI_': 'CXXABI_1.3.11'}
+dl/el/el9-aarch64-glibc.d/libm.so.6 {'GLIBC_': 'GLIBC_2.32'}
+dl/el/el9-aarch64-glibc.d/libc.so.6 {'GLIBC_': 'GLIBC_2.35'}
+dl/el/el9-aarch64-libstdc++.d/libstdc++.so.6.0.29 {'GLIBCXX_': 'GLIBCXX_3.4.29', 'CXXABI_': 'CXXABI_1.3.13'}
+dl/el/el9-x86_64-glibc.d/libm.so.6 {'GLIBC_': 'GLIBC_2.32'}
+dl/el/el9-x86_64-glibc.d/libc.so.6 {'GLIBC_': 'GLIBC_2.35'}
+dl/el/el9-x86_64-libstdc++.d/libstdc++.so.6.0.29 {'GLIBCXX_': 'GLIBCXX_3.4.29', 'CXXABI_': 'CXXABI_1.3.13'}
+EL8 x86_64 libc.so.6: needs 14 versions, missing []
+EL8 x86_64 libm.so.6: needs 2 versions, missing []
+EL8 x86_64 libstdc++.so.6: needs 19 versions, missing []
+EL9 x86_64 libc.so.6: needs 14 versions, missing []
+EL9 x86_64 libm.so.6: needs 2 versions, missing []
+EL9 x86_64 libstdc++.so.6: needs 19 versions, missing []
+EL8 aarch64 libc.so.6: needs 3 versions, missing []
+EL8 aarch64 libm.so.6: needs 2 versions, missing []
+EL8 aarch64 libstdc++.so.6: needs 19 versions, missing []
+EL9 aarch64 libc.so.6: needs 3 versions, missing []
+EL9 aarch64 libm.so.6: needs 2 versions, missing []
+EL9 aarch64 libstdc++.so.6: needs 19 versions, missing []
+dl/el/el8-aarch64-glibc.rpm
+dl/el/el8-aarch64-libstdc++.rpm
+dl/el/el8-x86_64-glibc.rpm
+dl/el/el8-x86_64-libstdc++.rpm
+dl/el/el9-aarch64-glibc.rpm
+dl/el/el9-aarch64-libstdc++.rpm
+dl/el/el9-x86_64-glibc.rpm
+dl/el/el9-x86_64-libstdc++.rpm

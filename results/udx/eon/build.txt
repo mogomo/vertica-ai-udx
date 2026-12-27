@@ -1,0 +1,5 @@
+g++ -std=c++17 -O3 -Wall -pthread -DNDEBUG -fPIC -I ../ort/include -I ../tokbuild/tokenizer -I /opt/vertica/sdk/include -Wno-unused-value -D_GLIBCXX_USE_CXX11_ABI=1 -shared -fno-plt -o build/vai_spike.so spike_udx.cpp ort_engine.cpp ../tokbuild/tokenizer/tokenizer.cpp ../tokbuild/tokenizer/compile.cpp ../tokbuild/tokenizer/json.cpp ../tokbuild/tokenizer/unicode.cpp /opt/vertica/sdk/include/Vertica.cpp -ldl -Wl,-Bsymbolic -Wl,--no-undefined
+
+real	0m17.285s
+user	0m16.116s
+sys	0m0.751s

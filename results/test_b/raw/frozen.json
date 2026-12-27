@@ -1,0 +1,30 @@
+{
+ "learn": {
+  "random": [
+   10,
+   "balanced",
+   "half"
+  ],
+  "search": [
+   10,
+   "balanced",
+   "half"
+  ],
+  "active": [
+   10,
+   "balanced",
+   "half"
+  ]
+ },
+ "models": [
+  "potion",
+  "minilm"
+ ],
+ "main_model": "minilm",
+ "llm_prompt": "main",
+ "zeroshot": {
+  "gliner2": "other",
+  "gliner25": "other",
+  "gliclass": "other"
+ }
+}

@@ -1,0 +1,126 @@
+Tests of vai.learn with several categories, vai.category and vai.predict, 2026-12-27. W and E as in library.txt; model minilm, int8.
+Scripts: scripts/learn (make_choice.py, categories.sh, speed_categories.sql). Settings: C = 10, balanced class weights, vectors scaled to length 1.
+
+== Against scikit-learn 1.10.0 (newton-cholesky, tol 1e-12): choices, and the largest difference of the probability of the chosen category
+   banking10: int8 vectors of Banking77, 10 categories x 20 examples, and 500 other rows. The other set is small and random. Machine W not reserved.
+W:
+ok      banking10.txt: 200 examples, 10 categories, 700 of 700 choices as scikit-learn, largest difference of a probability 2.5e-08; cv_accuracy 0.985, of the other rows 0.978; 20757 bytes; 1240 ms
+ok      reference_learn_categories.txt: 60 examples, 4 categories, 90 of 90 choices as scikit-learn, largest difference of a probability 2.5e-08; cv_accuracy 0.517, of the other rows 0.500; 280 bytes; 2 ms
+E:
+ok      reference_learn_categories.txt: 60 examples, 4 categories, 90 of 90 choices as scikit-learn, largest difference of a probability 2.5e-08; cv_accuracy 0.517, of the other rows 0.500; 280 bytes; 4 ms
+ok      banking10.txt: 200 examples, 10 categories, 700 of 700 choices as scikit-learn, largest difference of a probability 6.2e-08; cv_accuracy 0.985, of the other rows 0.978; 20757 bytes; 3922 ms
+
+== Largest number of categories: 31 with 384 dimensions, 15 with 768, 11 with 1,024, 3 with 3,072 (a rule must fit into 65,000 bytes)
+
+== End to end in SQL, W. The rows of quality/classify_choice.py: up to 20 marked examples per category, 200 other rows to test, one run.
+   For comparison, Python with fp32 (learn20 there): banking 98.0%, abcd 97.5%, massive_en 93.5%, massive_he 85.0%, mean 93.5%.
+abcd: 10 categories, 200 examples, cv_accuracy 0.975, rule 20908 bytes; test rows 200, right 97.5%; of the 181 with a probability of at least 0.5: 98.3%
+banking: 10 categories, 200 examples, cv_accuracy 0.975, rule 20853 bytes; test rows 200, right 97.5%; of the 192 with a probability of at least 0.5: 98.4%
+massive_en: 8 categories, 160 examples, cv_accuracy 0.906, rule 16579 bytes; test rows 200, right 93.5%; of the 171 with a probability of at least 0.5: 96.5%
+massive_he: 8 categories, 160 examples, cv_accuracy 0.819, rule 16579 bytes; test rows 200, right 84.5%; of the 148 with a probability of at least 0.5: 92.6%
+mean: 93.3%
+
+== Speed, W, exclusive CPU lock, one run each. 384 dimensions, 10 categories. learn: with the 5 folds of cv_accuracy.
+ 18:57:00 up 5 days,  2:04,  3 users,  load average: 0.36, 2.40, 3.11
+rows|100000
+10
+learn, 10 categories x 20 examples
+200|10
+Time: First fetch (1 row): 1298.713 ms. All rows formatted: 1298.734 ms
+category on 100,000 vectors, 10 categories, rule from a table
+11000
+Time: First fetch (1 row): 1001.976 ms. All rows formatted: 1001.997 ms
+matches on the same vectors
+10750
+Time: First fetch (1 row): 336.276 ms. All rows formatted: 336.297 ms
+ 18:57:03 up 5 days,  2:04,  3 users,  load average: 0.42, 2.38, 3.10
+
+== W, tests/sql/learn.sh
+== minilm
+ok      learn: 70 examples, 14 positive, cv_f1 is there
+ok      matches: 70 of 70 right in the 7 other languages
+ok      GROUP BY on matches, with the rule from a table
+ok      matches is predict at the threshold; probabilities are from 0 to 1
+ok      the length of a vector does not matter
+ok      predict computes 1 / (1 + exp(-(bias + weights * unit vector)))
+ok      rows without a vector or a label do not count
+ok      NULL, and a vector without direction, give NULL
+ok      PARTITION BY learns one rule per group, the same as alone
+ok      several rules in one query
+ok      one class only
+ok      vectors of different models
+ok      a vector of zeros in learn
+ok      wrong dimensions
+ok      a rule cut off
+ok      a text that is no rule
+ok      learn with 10 categories: 70 examples, cv_accuracy is there
+ok      category: 70 of 70 right in the 7 other languages
+ok      all names come back unchanged
+ok      category for GROUP BY; predict gives its probability
+ok      categories: rows without a vector or a label do not count, any order
+ok      two categories: 140 of 140 as with yes or no
+ok      category: NULL, and a vector without direction, give NULL
+ok      matches with a rule for categories
+ok      category with a yes/no rule
+ok      one category only
+ok      an empty label
+ok      a label that is too long
+ok      too many categories
+ok      a category rule cut off
+ok      a category rule that was changed
+ok      suggest: 5 unsure, 2 high, 3 random, no row twice, none that is marked
+ok      suggest: the nearest to 0.5 and the highest
+ok      suggest: first round with a similarity
+ok      suggest: the same rows in every run and order
+ok      suggest: an id of type VARCHAR, rows with NULL are left out
+ok      suggest: a similarity without first
+ok      suggest: bad n
+ok      a canceled learn ends after 18 ms
+ok      a query after the cancel
+All learn tests passed.
+
+== E, tests/sql/learn.sh (tests/sql/embed.sh passed too)
+== minilm
+ok      learn: 70 examples, 14 positive, cv_f1 is there
+ok      matches: 70 of 70 right in the 7 other languages
+ok      GROUP BY on matches, with the rule from a table
+ok      matches is predict at the threshold; probabilities are from 0 to 1
+ok      the length of a vector does not matter
+ok      predict computes 1 / (1 + exp(-(bias + weights * unit vector)))
+ok      rows without a vector or a label do not count
+ok      NULL, and a vector without direction, give NULL
+ok      PARTITION BY learns one rule per group, the same as alone
+ok      several rules in one query
+ok      one class only
+ok      vectors of different models
+ok      a vector of zeros in learn
+ok      wrong dimensions
+ok      a rule cut off
+ok      a text that is no rule
+ok      learn with 10 categories: 70 examples, cv_accuracy is there
+ok      category: 70 of 70 right in the 7 other languages
+ok      all names come back unchanged
+ok      category for GROUP BY; predict gives its probability
+ok      categories: rows without a vector or a label do not count, any order
+ok      two categories: 140 of 140 as with yes or no
+ok      category: NULL, and a vector without direction, give NULL
+ok      matches with a rule for categories
+ok      category with a yes/no rule
+ok      one category only
+ok      an empty label
+ok      a label that is too long
+ok      too many categories
+ok      a category rule cut off
+ok      a category rule that was changed
+ok      suggest: 5 unsure, 2 high, 3 random, no row twice, none that is marked
+ok      suggest: the nearest to 0.5 and the highest
+ok      suggest: first round with a similarity
+ok      suggest: the same rows in every run and order
+ok      suggest: an id of type VARCHAR, rows with NULL are left out
+ok      suggest: a similarity without first
+ok      suggest: bad n
+ok      a canceled learn ends after 55 ms
+ok      a query after the cancel
+All learn tests passed.
+
+Afterwards E was cleaned: 0 schemas, libraries and functions named vai%, 5 nodes up.

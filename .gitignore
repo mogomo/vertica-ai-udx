@@ -1,0 +1,9 @@
+build/
+third_party/
+local/
+STATUS.md
+*.o
+*.so
+__pycache__/
+.DS_Store
+.vscode/

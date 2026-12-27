@@ -1,0 +1,35 @@
+{
+ "a_50": {
+  "base": 64.4,
+  "f1": 77.6,
+  "diff": 13.2,
+  "low": 2.1,
+  "high": 25.5,
+  "better_pairs": 8
+ },
+ "b_50": {
+  "base": 64.4,
+  "f1": 75.8,
+  "diff": 11.3,
+  "low": 0.9,
+  "high": 23.0,
+  "better_pairs": 6
+ },
+ "a_200": {
+  "base": 88.2,
+  "f1": 91.6,
+  "diff": 3.4,
+  "low": 0.4,
+  "high": 7.5,
+  "better_pairs": 8
+ },
+ "b_200": {
+  "base": 88.2,
+  "f1": 90.6,
+  "diff": 2.4,
+  "low": -0.2,
+  "high": 5.9,
+  "better_pairs": 6
+ },
+ "pack_stays": true
+}

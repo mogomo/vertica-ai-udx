@@ -1,0 +1,4 @@
+model.onnx 574 ['input_ids', 'attention_mask'] ['logits']
+(24, 5) (24, 25) max abs diff 1.4305115e-05 same best label 1.0
+model-int8-quantized.onnx 174 ['input_ids', 'attention_mask'] ['logits']
+(24, 5) (24, 25) max abs diff 5.6839848 same best label 0.5

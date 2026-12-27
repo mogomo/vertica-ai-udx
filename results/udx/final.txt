@@ -1,0 +1,12 @@
+text UDTF best int8 external batch32, 20000 texts, with INSERT:
+20000
+Time: First fetch (1 row): 9405.051 ms. All rows formatted: 9405.063 ms
+models=1 objects_ever=0 peak_running=16 blocks=24 rows=20000 Rss=453016 kB Pss=446951 kB Shared_Clean=7580 kB Private_Clean=71244 kB Private_Dirty=374192 kB Anonymous=374160 kB VmSize=1885124 kB VmHWM=749812 kB Threads=5 
+Time: First fetch (1 row): 27.371 ms. All rows formatted: 27.382 ms
+same, batch 1, arena off:
+20000
+Time: First fetch (1 row): 12756.735 ms. All rows formatted: 12756.747 ms
+models=1 objects_ever=0 peak_running=16 blocks=24 rows=20000 Rss=196392 kB Pss=190326 kB Shared_Clean=7580 kB Private_Clean=71180 kB Private_Dirty=117632 kB Anonymous=117632 kB VmSize=1592204 kB VmHWM=494804 kB Threads=4 
+Time: First fetch (1 row): 23.684 ms. All rows formatted: 23.690 ms
+scoring 100k vectors ms [scan, scan, score, score, dot_product, dot_product]: 59.565 35.548 720.833 418.891 1097.444 839.940 
+DONE

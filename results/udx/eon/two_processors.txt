@@ -1,0 +1,9 @@
+2,000 texts, one per batch. AVX2 + AVX-VNNI (Python reference) against AVX-512 + VNNI (scalar function on RHEL 8.10). Script: scripts/cpu.py
+int8 max abs diff 7.70e-02 mean abs diff 1.83e-04 cosine min 0.9946417 p1 0.9992013 median 1.0000000 texts with max diff > 1e-5: 95 > 1e-3: 75
+  largest change of a cosine 3.40e-02
+fp32 max abs diff 3.87e-07 mean abs diff 2.53e-08 cosine min 0.9999999 p1 0.9999999 median 1.0000000 texts with max diff > 1e-5: 0 > 1e-3: 0
+  largest change of a cosine 5.78e-07
+int8 against fp32 on one machine: cosine min 0.9286 median 0.9951
+different texts: 1712 (the best-hit figures are only meaningful without duplicates)
+int8 without duplicates: same best hit 1.0000, common in top 10 0.9992
+fp32 without duplicates: same best hit 1.0000, common in top 10 1.0000
