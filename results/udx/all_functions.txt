@@ -1,0 +1,148 @@
+vsql:af.sql:9: NOTICE 4185:  Nothing was dropped
+== 1. vai.embed
+ id |                         body                          | similarity 
+----+-------------------------------------------------------+------------
+  9 | Je ne peux plus me connecter                          |       0.61
+  7 | I forgot my password and the reset mail does not come |       0.51
+  8 | The app says my account is locked                     |       0.46
+
+== 0. for comparison: a search for characters
+ id |                 body                  
+----+---------------------------------------
+ 16 | How do I cancel one item in my order?
+
+== 2. vai.embed_rows
+ OUTPUT 
+--------
+      2
+
+ id  | dimensions | first_number | second_number 
+-----+------------+--------------+---------------
+ 101 |        384 |        0.522 |         0.196
+ 102 |        384 |       -0.005 |        -0.358
+
+== 3. vai.suggest, first round
+ id | reason | score |                    body                    
+----+--------+-------+--------------------------------------------
+ 14 | high   |  0.81 | Ich kündige meinen Vertrag zum Monatsende
+ 13 | high   |  0.49 | Please close my account, I have had enough
+ 16 | high   |  0.48 | How do I cancel one item in my order?
+  4 | random |  0.25 | You charged my card twice for one order
+ 12 | random |  0.21 | Why is there an extra fee on my invoice?
+  2 | random |  0.16 | The box was empty when I opened it
+
+== 4. vai.learn, yes or no
+ OUTPUT 
+--------
+      1
+
+ examples | positives | cv_f1 |                       rule_starts_with                       
+----------+-----------+-------+--------------------------------------------------------------
+       18 |         8 |  0.53 | vai-rule 1 model=- dimensions=384 threshold=0.5 bias=-1.4114
+
+== 5. vai.matches and vai.predict
+ id |                              body                              | leaves | probability 
+----+----------------------------------------------------------------+--------+-------------
+ 14 | Ich kündige meinen Vertrag zum Monatsende                      | t      |        0.89
+ 13 | Please close my account, I have had enough                     | t      |        0.77
+ 15 | Your competitor offers the same for half the price, so goodbye | t      |         0.6
+  5 | I am moving to another provider next month                     | t      |        0.54
+ 16 | How do I cancel one item in my order?                          | f      |        0.45
+  9 | Je ne peux plus me connecter                                   | f      |        0.43
+  8 | The app says my account is locked                              | f      |        0.34
+
+ region | tickets_at_risk 
+--------+-----------------
+ East   |               2
+ North  |               1
+ South  |               1
+
+== 6. vai.suggest, next round
+ id | reason | score |                    body                    
+----+--------+-------+--------------------------------------------
+  5 | unsure |  0.54 | I am moving to another provider next month
+ 16 | unsure |  0.45 | How do I cancel one item in my order?
+  2 | random |  0.22 | The box was empty when I opened it
+ 14 | high   |  0.89 | Ich kündige meinen Vertrag zum Monatsende
+
+== 7. vai.learn with categories, vai.category
+ OUTPUT 
+--------
+      1
+
+ examples | categories | cv_accuracy 
+----------+------------+-------------
+       20 |          4 |        0.85
+
+ id |                              body                              |  topic   | probability 
+----+----------------------------------------------------------------+----------+-------------
+  1 | My parcel never arrived                                        | delivery |        0.86
+  2 | The box was empty when I opened it                             | delivery |        0.42
+  3 | Mein Paket ist seit zwei Wochen verschwunden                   | delivery |         0.7
+  4 | You charged my card twice for one order                        | billing  |        0.71
+  5 | I am moving to another provider next month                     | leaving  |        0.49
+  6 | La facture de ce mois est fausse                               | delivery |        0.45
+  7 | I forgot my password and the reset mail does not come          | login    |        0.79
+  8 | The app says my account is locked                              | login    |        0.84
+  9 | Je ne peux plus me connecter                                   | login    |        0.53
+ 10 | Thank you, the technician was great                            | delivery |        0.36
+ 11 | Where is my order? It should have been here on Monday          | delivery |        0.82
+ 12 | Why is there an extra fee on my invoice?                       | billing  |        0.91
+ 13 | Please close my account, I have had enough                     | leaving  |        0.66
+ 14 | Ich kündige meinen Vertrag zum Monatsende                      | leaving  |        0.79
+ 15 | Your competitor offers the same for half the price, so goodbye | billing  |        0.55
+ 16 | How do I cancel one item in my order?                          | leaving  |        0.56
+
+== 8. vai.classify
+ id |                              body                              |        category         | probability 
+----+----------------------------------------------------------------+-------------------------+-------------
+  1 | My parcel never arrived                                        | delivery problem        |           1
+  2 | The box was empty when I opened it                             | login problem           |         0.9
+  3 | Mein Paket ist seit zwei Wochen verschwunden                   | delivery problem        |        0.99
+  4 | You charged my card twice for one order                        | invoice or payment      |        0.89
+  5 | I am moving to another provider next month                     | customer wants to leave |           1
+  6 | La facture de ce mois est fausse                               | invoice or payment      |           1
+  7 | I forgot my password and the reset mail does not come          | login problem           |        0.87
+  8 | The app says my account is locked                              | login problem           |           1
+  9 | Je ne peux plus me connecter                                   | login problem           |           1
+ 10 | Thank you, the technician was great                            | invoice or payment      |        0.69
+ 11 | Where is my order? It should have been here on Monday          | delivery problem        |        0.91
+ 12 | Why is there an extra fee on my invoice?                       | invoice or payment      |           1
+ 13 | Please close my account, I have had enough                     | customer wants to leave |           1
+ 14 | Ich kündige meinen Vertrag zum Monatsende                      | customer wants to leave |           1
+ 15 | Your competitor offers the same for half the price, so goodbye | customer wants to leave |        0.86
+ 16 | How do I cancel one item in my order?                          | customer wants to leave |        0.87
+
+== 9. vai.rerank
+ place | place_before | score |                                   article                                   
+-------+--------------+-------+-----------------------------------------------------------------------------
+     1 |            1 | 0.509 | To ask for a refund, open the order and choose Return an item. You need the
+     2 |            4 | 0.179 | Delivery takes two to four working days. You get a message with a link to f
+     3 |            6 | 0.102 | Refunds are paid to the card you used. The money is usually there five work
+     4 |            3 | 0.098 | You can change the delivery address until the parcel leaves our warehouse.
+     5 |            5 | 0.042 | Items on sale can be exchanged but not refunded.
+     6 |            2 | 0.019 | To close your account, write to us from the address you signed up with.
+
+== 10. vai.concept_rules
+        concept         | version | model  
+------------------------+---------+--------
+ account_access_problem | 0.2.0   | minilm
+ churn_threat           | 0.1.0   | minilm
+ delivery_problem       | 0.1.0   | minilm
+ legal_threat           | 0.3.0   | minilm
+ payment_complaint      | 0.2.0   | minilm
+ praise                 | 0.1.0   | minilm
+ product_defect         | 0.2.0   | minilm
+ refund_request         | 0.2.0   | minilm
+ request_for_human      | 0.1.0   | minilm
+ urgent_request         | 0.3.0   | minilm
+
+ id | reason | score |                              body                              
+----+--------+-------+----------------------------------------------------------------
+ 14 | high   |  0.94 | Ich kündige meinen Vertrag zum Monatsende
+ 15 | high   |  0.93 | Your competitor offers the same for half the price, so goodbye
+  5 | high   |  0.91 | I am moving to another provider next month
+ 12 | random |  0.73 | Why is there an extra fee on my invoice?
+  4 | random |  0.41 | You charged my card twice for one order
+  2 | random |  0.01 | The box was empty when I opened it
+

@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 292' width='800' height='292' role='img' aria-label='A few marked examples come close to a large language model'>
+<rect width='800' height='292' fill='#ffffff'/>
+<text x='24.0' y='34.0' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='bold' fill='#191919' text-anchor='start'>A few marked examples come close to a large language model</text>
+<text x='24.0' y='58.0' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#666666' text-anchor='start'>Ten yes/no questions on customer texts. Mean F1 in percent, higher is better.</text>
+<rect x='24' y='78' width='12' height='12' rx='2' fill='#257de0'/>
+<text x='42.0' y='89.0' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#191919' text-anchor='start'>the method of vai.learn, on a CPU</text>
+<rect x='301.6' y='78' width='12' height='12' rx='2' fill='#f47230'/>
+<text x='319.6' y='89.0' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#191919' text-anchor='start'>hosted LLM, no examples</text>
+<line x1='250.0' x2='250.0' y1='106' y2='236' stroke='#e4e4e4'/><text x='250.0' y='252.0' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#666666' text-anchor='middle'>0</text>
+<line x1='367.5' x2='367.5' y1='106' y2='236' stroke='#e4e4e4'/><text x='367.5' y='252.0' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#666666' text-anchor='middle'>25</text>
+<line x1='485.0' x2='485.0' y1='106' y2='236' stroke='#e4e4e4'/><text x='485.0' y='252.0' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#666666' text-anchor='middle'>50</text>
+<line x1='602.5' x2='602.5' y1='106' y2='236' stroke='#e4e4e4'/><text x='602.5' y='252.0' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#666666' text-anchor='middle'>75</text>
+<line x1='720.0' x2='720.0' y1='106' y2='236' stroke='#e4e4e4'/><text x='720.0' y='252.0' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#666666' text-anchor='middle'>100</text>
+<text x='238.0' y='128.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='normal' fill='#191919' text-anchor='end'>learn, 50 examples</text>
+<path d='M250 112h325.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-325.9z' fill='#257de0'/>
+<text x='587.9' y='128.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>70.2</text>
+<text x='238.0' y='158.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='normal' fill='#191919' text-anchor='end'>learn, 200 examples</text>
+<path d='M250 142h386.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-386.6z' fill='#257de0'/>
+<text x='648.6' y='158.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>83.1</text>
+<text x='238.0' y='188.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='normal' fill='#191919' text-anchor='end'>learn, 1,000 examples</text>
+<path d='M250 172h411.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-411.0z' fill='#257de0'/>
+<text x='673.0' y='188.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>88.3</text>
+<text x='238.0' y='218.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='normal' fill='#191919' text-anchor='end'>hosted LLM, reads every row</text>
+<path d='M250 202h418.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-418.1z' fill='#f47230'/>
+<text x='680.1' y='218.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>89.8</text>
+<text x='24.0' y='276.0' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#666666' text-anchor='start'>Public data: Banking77, ABCD, CFPB. Examples chosen in rounds, as vai.suggest does. Measured with the same method in Python.</text>
+</svg>

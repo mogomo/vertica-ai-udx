@@ -310,7 +310,13 @@ other topics, one run):
 
 - Raw output: results/udx/rerank.txt
 
+**Rights (W, 2026-12-27):** a normal database user without rights is refused; with the GRANT commands of the README all functions work.
+
 **Fresh installation by the README (W, 2026-12-27):** download 19 s, build 34 s with 8 jobs, `make deploy` 1 s; all tests, the concepts and the quick start pass.
+
+**Example of the README, blog and video (W, 2026-12-27):** `examples/all_functions.sql`, 16 own tickets, tiny on purpose, not a benchmark. Yes/no rule from 18
+sentences: 4 of 4 leaving customers found, no false hit. Categories from 20 sentences: 10 of the 12 answers with 0.5 or more are right. `classify`: 13 of the 14 tickets that fit a
+category. Raw output: results/udx/all_functions.txt
 
 Eon Mode cluster E (RHEL 8.10, g++ 8.5, Vertica 26.3.0-2), 2026-12-27:
 
