@@ -3,7 +3,7 @@
 #
 #   scripts/get_models.sh [--download_only] [--from=DIR] [NAME ...]
 #
-#   NAME             a description models/NAME.model (default: minilm)
+#   NAME             a description models/NAME.model (default: e5-small)
 #   --download_only  only download and check. Needs no compiler, so it works on another machine
 #   --from=DIR       no network: take the files from DIR
 #
@@ -44,7 +44,7 @@ for arg in "$@"; do
         *)  MODELS+=("$arg") ;;
     esac
 done
-[ ${#MODELS[@]} -gt 0 ] || MODELS=(minilm)
+[ ${#MODELS[@]} -gt 0 ] || MODELS=(e5-small)
 
 sha() { if command -v sha256sum >/dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
 value() { sed -n "s/^$2 *= *//p" "models/$1.model"; }

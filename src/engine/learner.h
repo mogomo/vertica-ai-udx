@@ -1,8 +1,11 @@
 // Learns a rule from marked examples: logistic regression on vectors of length 1.
 //
-// Minimizes 0.5 * |w|^2 + C * sum(weight * log loss), C = 10, with class weights examples / (classes * examples
-// of the class); the bias is not penalized. The same as LogisticRegression(C=10, class_weight="balanced") of
-// scikit-learn. The settings were chosen in quality/ and are fixed.
+// Minimizes 0.5 * |w|^2 + C * sum(weight * log loss) with class weights examples / (classes * examples of the class); the
+// bias is not penalized. The same as LogisticRegression(C=C, class_weight="balanced") of scikit-learn.
+//
+// C = 7.5 / spread; the spread is the mean squared distance of the examples to their mean. Some models put all texts close
+// together (e5-small: spread about 0.17), others far apart (minilm: 0.75). With one C for all, the probabilities of the
+// first kind stay close to 0.5. The number 7.5 was chosen in quality/spread.py; for minilm it means C = 10 as before.
 //
 // Learner learns yes or no, CategoryLearner (multinomial) one of several categories. With two categories the
 // second one is penalized half as much as the first, so their probabilities differ a little.
@@ -37,6 +40,8 @@ class Examples {
   std::vector<size_t> Count(size_t classes) const;
   // The part in which each example is judged, 0 to kFolds - 1, dealt out separately for each class.
   std::vector<int> Folds(size_t classes) const;
+  // C for these rows.
+  double Strength(const std::vector<size_t>& rows) const;
 
   static constexpr int kFolds = 5;
   std::vector<Example> examples_;

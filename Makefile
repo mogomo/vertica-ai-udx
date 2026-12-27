@@ -3,7 +3,7 @@
 #   scripts/get_models.sh     first: ONNX Runtime and the default model
 #   make                      build/libvai.so
 #   make test                 tests without Vertica: tokenizer and engine
-#   make deploy [MODELS=...]  install in the database (default model: minilm)
+#   make deploy [MODELS=...]  install in the database (default model: e5-small)
 #   make test_sql             tests in the database, after make deploy
 #   make undeploy             remove everything from the database
 #   make clean
@@ -23,7 +23,7 @@
 SDK_HOME ?= /opt/vertica/sdk
 CXX      ?= g++
 OPT      ?= -O3
-MODELS   ?= minilm
+MODELS   ?= e5-small
 
 ORT  := third_party/onnxruntime
 TOK  := $(addprefix src/tokenizer/,tokenizer.cpp compile.cpp json.cpp unicode.cpp)
@@ -79,10 +79,10 @@ build/reference_%.txt: tests/data/reference_%.txt.gz
 	@mkdir -p build
 	gunzip -c $< > $@
 
-test: build/test_engine build/test_learn build/reference_minilm.txt
+test: build/test_engine build/test_learn build/reference_$(firstword $(MODELS)).txt
 	$(MAKE) -C tests/tokenizer test
 	build/test_learn tests/data/reference_learn.txt tests/data/reference_learn_categories.txt
-	build/test_engine $(ORT)/lib/libonnxruntime.so.1 third_party/models build/reference_minilm.txt
+	build/test_engine $(ORT)/lib/libonnxruntime.so.1 third_party/models build/reference_$(firstword $(MODELS)).txt
 
 test_sql:
 	tests/sql/embed.sh $(firstword $(MODELS))

@@ -1,0 +1,18 @@
+# multilingual-e5-small, full precision: slower, 470 MB, the same vectors on every processor to about 6 digits.
+# The keys are explained in e5-small.model.
+
+dimensions = 384
+max_tokens = 512
+pooling = mean
+normalize = yes
+prefix = "query: "
+pad_token = <pad>
+batch = 1
+memory_mb = 128
+
+source_url = https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3
+source_onnx = onnx/model.onnx
+source_onnx_sha256 = ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665
+source_tokenizer = tokenizer.json
+source_tokenizer_sha256 = 0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39
+source_license = MIT

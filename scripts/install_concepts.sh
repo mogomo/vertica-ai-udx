@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 command -v vsql >/dev/null || PATH="$PATH:/opt/vertica/bin"
 case "${1:-}" in -h|--help) sed -n '2,8p' "$0"; exit 0 ;; esac
 
-# The model files belong to the library: "libonnxruntime.so.1, minilm.model, minilm.onnx, ..."
+# The model files belong to the library: "libonnxruntime.so.1, e5-small.model, e5-small.onnx, ..."
 DEPENDS="$(vsql -X -A -t -v ON_ERROR_STOP=1 -c "SELECT dependencies FROM user_libraries WHERE schema_name = 'vai' AND lib_name = 'vai_lib'")"
 MODELS="$(tr ',' '\n' <<< "$DEPENDS" | sed -n 's/^ *\(.*\)\.model *$/\1/p')"
 [ -n "$MODELS" ] || { echo "install_concepts.sh: the library is not installed. Run make deploy first" >&2; exit 1; }

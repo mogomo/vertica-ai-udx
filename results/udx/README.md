@@ -1,5 +1,7 @@
 # Raw results of the UDx tests
 
+`all_functions.txt` is the output of examples/all_functions.sql with the default model `e5-small`. The other files were measured with the first default model, `minilm`.
+
 Explained in [docs/VERTICA_NOTES.md](../../docs/VERTICA_NOTES.md). Paths are shortened.
 
 - The files in this folder and in `eon/`: measured on 2026-12-27 with a test library, not with the product.

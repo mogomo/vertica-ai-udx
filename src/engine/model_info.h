@@ -5,7 +5,7 @@
 // NAME.tok     the compiled tokenizer
 //
 // Everything that differs between models is in the description, so another model means other files, not
-// other code. models/minilm.model explains the keys.
+// other code. models/e5-small.model explains the keys.
 #pragma once
 
 #include <cstddef>

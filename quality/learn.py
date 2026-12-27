@@ -7,7 +7,9 @@ from common import *
 warnings.filterwarnings("ignore")
 NS = (50, 200, 1000)
 
-def fit(X, y, C, cw): return LogisticRegression(C=C, class_weight=cw, max_iter=1000).fit(X, y)
+def fit(X, y, C, cw):
+    if C == "spread": C = 7.5 / max(float(((X - X.mean(0)) ** 2).sum(1).mean()), 0.05)  # as src/engine/learner.h since the change of the default model
+    return LogisticRegression(C=C, class_weight=cw, max_iter=1000).fit(X, y)
 
 def cv_threshold(X, y, C, cw, seed=0, k=5):
     """best F1 on out-of-fold scores of the labelled examples; 0.5 if there are too few of a class"""
@@ -138,4 +140,6 @@ if __name__ == "__main__":
     if mode == "sizes":  # 50 and 1,000 examples, main way only: learn.py sizes <model>
         F = json.load(open("frozen.json")); m = sys.argv[2]
         run([(q, m, "active", seed, [tuple(F["learn"]["active"])], (50, 200, 1000)) for q in Q if q["id"] in KEEP for seed in range(5)], f"sizes_{m}.jsonl")
+    if mode == "spread":  # as sizes, with the setting of the library: learn.py spread <model>
+        m = sys.argv[2]; run([(q, m, "active", seed, [("spread", "balanced", "half")], (50, 200, 1000)) for q in Q if q["id"] in KEEP for seed in range(5)], f"spread_{m}.jsonl")
     if mode in ("negation", "matches"): dict(negation=negation, matches=matches)[mode](json.load(open("frozen.json")))

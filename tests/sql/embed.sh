@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Tests of vai.embed and vai.embed_rows, after make deploy.
 #
-#   tests/sql/embed.sh [MODEL [REFERENCE.txt.gz]]     default: minilm, tests/data/reference_MODEL.txt.gz
+#   tests/sql/embed.sh [MODEL [REFERENCE.txt.gz]]     default: e5-small, tests/data/reference_MODEL.txt.gz
 . "$(dirname "$0")/lib.sh"
-MODEL="${1:-minilm}"
+MODEL="${1:-e5-small}"
 REFERENCE="${2:-tests/data/reference_$MODEL.txt.gz}"
 P="USING PARAMETERS model = '$MODEL'"
 [ -r "$REFERENCE" ] || { echo "embed.sh: $REFERENCE not found" >&2; exit 2; }

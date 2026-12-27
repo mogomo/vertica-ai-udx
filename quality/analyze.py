@@ -9,7 +9,7 @@ def boot_f1(y, w, H, C):
     """H: methods x rows (0/1). C: draws x rows (counts). returns draws x methods"""
     Hw = H * w; tp = C @ (Hw * y).T; pp = C @ Hw.T; pos = C @ (w * y); return np.where(tp > 0, 2 * tp / (pp + pos[:, None]), 0.0)
 def groups(q, w, y): return [np.where(y == 1)[0]] + [np.where((y == 0) & (w == v))[0] for v in sorted(set(w[y == 0]))]
-learn = {m: rd(f"learn_{m}.jsonl") + [r for r in rd(f"sizes_{m}.jsonl") if r["n"] != 200 or m not in F["models"]] for m in EMB}; llm = rd("llm_main.jsonl"); few = rd("llm_fewshot.jsonl")
+learn = {m: rd(f"learn_{m}.jsonl") + [r for r in rd(f"sizes_{m}.jsonl") if r["n"] != 200 or m not in F["models"]] + rd(f"spread_{m}.jsonl") for m in EMB}; llm = rd("llm_main.jsonl"); few = rd("llm_fewshot.jsonl")
 zs = {m: rd(f"zs_main_{m}.jsonl") for m in F["zeroshot"]}
 idx = collections.defaultdict(dict)
 for r in llm: idx["llm", r["q"]][r["row"]] = (r["a"] == "yes", r["p"], r["ms"])

@@ -10,14 +10,15 @@
 namespace vai {
 namespace {
 
-constexpr double kC = 10;
+constexpr double kStrength = 7.5;
+constexpr double kLeastSpread = 0.05;  // for examples that are almost the same
 constexpr double kPrecision = 1e-10;
 
 // log(1 + exp(-m)) without overflow
 double LogLoss(double m) { return m > 0 ? std::log1p(std::exp(-m)) : -m + std::log1p(std::exp(m)); }
 
-double Cost(size_t examples, size_t classes, size_t of_class) {
-  return kC * static_cast<double>(examples) / (static_cast<double>(classes) * static_cast<double>(of_class));
+double Cost(double c, size_t examples, size_t classes, size_t of_class) {
+  return c * static_cast<double>(examples) / (static_cast<double>(classes) * static_cast<double>(of_class));
 }
 
 // Yes or no. The variables are the weights and, as the last one, the bias.
@@ -27,11 +28,11 @@ class YesNo : public Function {
     const double* x;
     bool label;
   };
-  YesNo(std::vector<Row> rows, size_t dims) : rows_(std::move(rows)), dims_(dims), curve_(rows_.size()) {
+  YesNo(std::vector<Row> rows, size_t dims, double c) : rows_(std::move(rows)), dims_(dims), curve_(rows_.size()) {
     size_t positives = 0;
     for (const Row& r : rows_) positives += r.label;
-    cost_[0] = Cost(rows_.size(), 2, rows_.size() - positives);
-    cost_[1] = Cost(rows_.size(), 2, positives);
+    cost_[0] = Cost(c, rows_.size(), 2, rows_.size() - positives);
+    cost_[1] = Cost(c, rows_.size(), 2, positives);
   }
 
   double Value(const Vector& w) override {
@@ -74,11 +75,11 @@ class OneOfSeveral : public Function {
     const double* x;
     size_t label;
   };
-  OneOfSeveral(std::vector<Row> rows, size_t dims, size_t classes)
+  OneOfSeveral(std::vector<Row> rows, size_t dims, size_t classes, double c)
       : rows_(std::move(rows)), dims_(dims), classes_(classes), cost_(classes), p_(rows_.size() * classes), score_(classes) {
     std::vector<size_t> count(classes);
     for (const Row& r : rows_) count[r.label]++;
-    for (size_t k = 0; k < classes; k++) cost_[k] = Cost(rows_.size(), classes, count[k]);
+    for (size_t k = 0; k < classes; k++) cost_[k] = Cost(c, rows_.size(), classes, count[k]);
   }
 
   double Value(const Vector& w) override {
@@ -168,6 +169,13 @@ std::vector<size_t> Examples::Count(size_t classes) const {
   return count;
 }
 
+double Examples::Strength(const std::vector<size_t>& rows) const {
+  // For vectors of length 1, the mean squared distance to the mean is 1 - |mean|^2.
+  std::vector<double> mean(examples_[0].x.size());
+  for (const size_t i : rows) AddScaled(1 / static_cast<double>(rows.size()), examples_[i].x.data(), mean.size(), mean.data());
+  return kStrength / std::max(1 - Dot(mean.data(), mean.data(), mean.size()), kLeastSpread);
+}
+
 std::vector<int> Examples::Folds(size_t classes) const {
   std::vector<int> fold;
   std::vector<size_t> seen(classes);
@@ -214,9 +222,10 @@ bool Learner::Train(const std::vector<size_t>& rows, const std::function<bool()>
   const size_t dims = examples_[0].x.size();
   std::vector<YesNo::Row> chosen;
   for (const size_t i : rows) chosen.push_back({examples_[i].x.data(), examples_[i].label == 1});
-  YesNo function(std::move(chosen), dims);
+  const double c = Strength(rows);
+  YesNo function(std::move(chosen), dims, c);
   Vector w(dims + 1, 0);
-  if (!Minimize(&function, kPrecision * kC * static_cast<double>(rows.size()), stopped, &w)) return false;
+  if (!Minimize(&function, kPrecision * c * static_cast<double>(rows.size()), stopped, &w)) return false;
   rule->bias = w[dims];
   rule->weights.assign(w.begin(), w.end() - 1);
   rule->threshold = 0.5;
@@ -289,9 +298,10 @@ bool CategoryLearner::Learn(const std::string& model, const std::function<bool()
 bool CategoryLearner::Train(const std::vector<size_t>& rows, const std::function<bool()>& stopped, CategoryRule* rule) const {
   std::vector<OneOfSeveral::Row> chosen;
   for (const size_t i : rows) chosen.push_back({examples_[i].x.data(), examples_[i].label});
-  OneOfSeveral function(std::move(chosen), rule->dimensions, rule->names.size());
+  const double c = Strength(rows);
+  OneOfSeveral function(std::move(chosen), rule->dimensions, rule->names.size(), c);
   Vector w((rule->dimensions + 1) * rule->names.size(), 0);
-  if (!Minimize(&function, kPrecision * kC * static_cast<double>(rows.size()), stopped, &w)) return false;
+  if (!Minimize(&function, kPrecision * c * static_cast<double>(rows.size()), stopped, &w)) return false;
   rule->weights.assign(w.begin(), w.end());
   return true;
 }

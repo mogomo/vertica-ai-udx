@@ -6,8 +6,8 @@ SEED = 20261227
 KEEP = ["B1_fee", "B2_failed", "B3_not_arrived", "B4_unknown_tx", "A1_refund", "A2_login", "A3_website", "A4_shipping", "F1_debt", "F2_mortgage",
         "R1_charged_twice", "R3_competitor", "R7_report_fraud", "H1_calendar_en", "H1_calendar_he"]  # reduced scope, see PROTOCOL.md
 EMB = {"potion": "potion-multilingual-128M", "minilm": "paraphrase-multilingual-MiniLM-L12-v2",
-       "granite": "granite-embedding-97m-multilingual-r2", "e5": "multilingual-e5-small"}
-# minilm8 = MiniLM int8, one text per batch, see embed_int8.py
+       "granite": "granite-embedding-97m-multilingual-r2", "e5": "multilingual-e5-small", "e58": "multilingual-e5-small"}
+# minilm8, e58 = 8-bit weights, one text per batch, see embed_int8.py; e58s = at most 128 word pieces
 _c = {}
 def data(ds):
     if ds not in _c: _c[ds] = pd.read_parquet(f"{W}/data/{ds}.parquet")

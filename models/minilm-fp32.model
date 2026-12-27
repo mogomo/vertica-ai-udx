@@ -1,5 +1,5 @@
 # paraphrase-multilingual-MiniLM-L12-v2, full precision: slower, more memory, the same vectors on every processor to about 6 digits.
-# The keys are explained in minilm.model.
+# The keys are explained in e5-small.model.
 
 dimensions = 384
 max_tokens = 128

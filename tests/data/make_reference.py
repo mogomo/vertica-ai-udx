@@ -1,7 +1,7 @@
 """Reference vectors for the tests, made without our code: Hugging Face tokenizers and ONNX Runtime in Python.
 
   pip install tokenizers==0.23.3 onnxruntime==1.32.0 numpy
-  python3 make_reference.py ../../models/minilm.model ../../third_party/download reference_minilm.txt.gz
+  python3 make_reference.py ../../models/e5-small.model ../../third_party/download reference_e5-small.txt.gz
 
 The file holds id, text, vector; 0x01 between the fields, 0x02 after a row. One text in one call of the model.
 """

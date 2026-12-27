@@ -12,14 +12,14 @@
 <line x1='602.5' x2='602.5' y1='106' y2='236' stroke='#e4e4e4'/><text x='602.5' y='252.0' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#666666' text-anchor='middle'>75</text>
 <line x1='720.0' x2='720.0' y1='106' y2='236' stroke='#e4e4e4'/><text x='720.0' y='252.0' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#666666' text-anchor='middle'>100</text>
 <text x='238.0' y='128.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='normal' fill='#191919' text-anchor='end'>learn, 50 examples</text>
-<path d='M250 112h325.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-325.9z' fill='#257de0'/>
-<text x='587.9' y='128.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>70.2</text>
+<path d='M250 112h353.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-353.2z' fill='#257de0'/>
+<text x='615.2' y='128.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>76.0</text>
 <text x='238.0' y='158.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='normal' fill='#191919' text-anchor='end'>learn, 200 examples</text>
-<path d='M250 142h386.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-386.6z' fill='#257de0'/>
-<text x='648.6' y='158.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>83.1</text>
+<path d='M250 142h403.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-403.5z' fill='#257de0'/>
+<text x='665.5' y='158.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>86.7</text>
 <text x='238.0' y='188.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='normal' fill='#191919' text-anchor='end'>learn, 1,000 examples</text>
-<path d='M250 172h411.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-411.0z' fill='#257de0'/>
-<text x='673.0' y='188.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>88.3</text>
+<path d='M250 172h420.9a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-420.9z' fill='#257de0'/>
+<text x='682.9' y='188.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>90.4</text>
 <text x='238.0' y='218.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='normal' fill='#191919' text-anchor='end'>hosted LLM, reads every row</text>
 <path d='M250 202h418.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-418.1z' fill='#f47230'/>
 <text x='680.1' y='218.0' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#191919' text-anchor='start'>89.8</text>

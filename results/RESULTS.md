@@ -216,6 +216,69 @@ multilingual-reranker-small (int8, one pair per call) puts them into a new order
 
 A local 26B LLM (Gemma 4 26B, 4-bit) on W needed 0.45 s per short message, 1.5 s per chat and 3.2 s per long complaint (pilot with 50 rows).
 
+**English, Hebrew and Arabic (2026-12-27).** The same rows in three languages (MASSIVE; Arabic is ar-SA, everyday Gulf Arabic; Belebele). Limits fixed before the run: Arabic at most 5 points below
+Hebrew in every test, `classify` at least 80%. minilm = the default model at that time, e5-small = optional in the library then; the choice of e5-small was made on 800 other rows.
+
+| | English minilm / e5-small | Hebrew minilm / e5-small | Arabic minilm / e5-small |
+|---|---|---|---|
+| Categories, 20 examples each, 200 rows, percent right | 93.5 / 92.0 | 85.0 / 87.5 | **69.5 / 87.5** |
+| Yes/no (calendar and reminders), 200 examples, F1 on 450 rows | 87.8 / 90.9 | 77.9 / 82.4 | **68.0 / 78.3** |
+| Search, nDCG@10, embeddings only | 85.5 / 97.1 | 65.8 / 87.2 | 68.2 (SQL) / 87.8 |
+| Search with rerank | 96.3 / 98.5 | 82.8 / 93.9 | 86.9 (SQL) / 94.9 |
+| `classify`, no examples, percent right | 87.5 | 84.0 | 76.5 |
+
+- **minilm fails the limits in Arabic** (categories, yes/no). **e5-small passes them** (0 and 4.1 points below Hebrew) and is better in Hebrew and in search. `classify` misses the 80% in Arabic.
+- Python, 32-bit weights, except where SQL is named; minilm in SQL: Arabic categories 69.0. One data set per task, one run.
+- Raw data: results/languages/raw.txt
+
+**New default model: e5-small with 8-bit weights (2026-12-27).** Decided after the table above. 8 bit against 32 bit, in Python: categories 92.0 / 86.5 / 88.5 against 92.0 / 87.5 / 87.5
+(English / Hebrew / Arabic), search 96.0 / 87.1 / 83.4 against 97.1 / 87.2 / 87.8, lowest cosine 0.985, more than twice as fast.
+
+- **`learn` changed with it.** e5-small puts all texts close together (mean squared distance to the mean 0.17, minilm 0.75). With C = 10 all probabilities crowded around 0.5. Now C = 7.5 / spread,
+  chosen on development data only (quality/spread.py): with 5 examples per category, 46.3% of the answers reach 0.5 (before 6.9%); with 20 per category 81.6% do, and 97.5% of those are right.
+  Texts outside the topics refused with the limit 0.5: 91.5%, other topics 82.8%. For minilm practically nothing changes. Same probabilities as scikit-learn to 3.0e-8.
+
+The three languages, final version:
+
+| | English | Hebrew | Arabic | Measured |
+|---|---|---|---|---|
+| Categories, `learn`, 20 examples each, 200 rows, percent right | 91.5 | 87.5 | 88.0 | SQL |
+| Yes/no (calendar and reminders), 50 / 200 / 1,000 examples, F1 | 82.2 / 88.5 / 91.7 | 71.3 / 82.4 / 87.6 | 65.8 / **76.7** / 85.8 | Python |
+| Search, nDCG@10, `embed` | 96.3 | 87.1 | 83.7 | SQL |
+| Search, `embed` and `rerank` | 97.8 | 92.8 | 94.2 | SQL |
+| Right passage among the 20 of `embed` | 99.3 | 94.0 | 96.0 | SQL |
+
+- Arabic yes/no with 200 examples is 5.7 points below Hebrew, over our limit of 5; with 1,000 examples 1.8.
+- Other sets, categories in SQL: Banking77 97.0, ABCD 99.0. Mean of the five sets 92.6; `classify` 85.8 (91.0, 90.0, 87.5, 84.0, 76.5).
+
+The ten questions again (test B, hosted LLM 89.8), final version, Python:
+
+| Examples | Mean F1 | Behind the LLM (95% interval) | Eight short (LLM 91.1) | Two long (LLM 84.7) | minilm before |
+|---|---|---|---|---|---|
+| 50 | 76.0 | 13.8 (11.5 to 16.1) | 78.9 | 64.2 | 70.2 |
+| 200 | **86.7** | **3.1 (0.9 to 5.3)** | 90.2 | 72.4 | 83.1 |
+| 1,000 | **90.4** | **-0.6 (-2.8 to 1.6)** | 93.6 | 77.7 | 88.3 |
+
+- The verdict of test B stays: minilm missed the limit of 5 points with 6.7. This is a second run on the same questions, with a model and a setting chosen on other data.
+- Without A1_refund and A4_shipping, where `learn` beats the LLM: 7.3 points behind with 200 examples, 3.3 with 1,000.
+- 200 examples chosen at random: 78.2; half by search, half at random: 79.8; chosen in rounds as `suggest` does: 86.7.
+- Long complaints with 512 or 128 tokens: no difference (50 / 200 examples: 68.7 / 77.8 and 68.7 / 77.0).
+- A concept as the start (10 questions, two data sets, pack 0.2.0): 50 examples 68.4 to 78.7, 200 examples 92.2 to 92.2.
+- Values per question: results/languages/ten_questions_e5-small.csv
+
+Speed in Vertica on W, quiet machine, 8-bit weights, one run each (bench/embed_speed.sql):
+
+| | e5-small | minilm |
+|---|---|---|
+| `embed_rows`, 40,000 texts of 54 bytes | 1,728 texts/s | 1,860 texts/s |
+| `embed_rows`, 4,001 texts of 559 bytes (limit 512 / 128 tokens) | 143 texts/s | 172 texts/s |
+| `embed`, 3,000 texts | 268 texts/s | 272 texts/s |
+| One search text | 23 ms | 20 ms |
+| Private memory of the process with all instances | 443 MB | 457 MB |
+
+- **Tests with the final version:** W: `make test`, `make test_sql`, concepts (118 of 120 right, 7 of 7 refunds) pass. E (5 nodes): build, installation and `make test_sql` pass in 95 s; 182 of 200 vectors as the
+  reference, lowest cosine 0.998, because of the other processor type.
+
 ## 4. Inside Vertica (UDx trial, 2026-12-27)
 
 W, Vertica 26.4.0-0, one node, fenced C++ UDx, ONNX Runtime 1.32.0, multilingual MiniLM-L12-v2, text in and embedding out. Speed: 100,000
@@ -335,6 +398,7 @@ Details: docs/VERTICA_NOTES.md, design: docs/design.md
 
 | What | Result | Status |
 |---|---|---|
+| With the default model e5-small (2026-12-27) | 10 rules; 140 own texts, 20 marked: of the other 120, 118 right and 7 of 7 refunds found | sample |
 | Version 0.3.0 (2026-12-27) | adds 16 Hebrew examples about warning letters and phone notifications to two concepts; 1,373 different example texts; not measured on public data |  |
 | `scripts/install_concepts.sh` | embeds all examples and learns 10 rules in about 7 s; the same rules on a second run | final |
 | Three steps with a concept as start: 140 own texts, 20 marked | the other 120 all right (5 refunds among them) | sample |

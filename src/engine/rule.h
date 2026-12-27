@@ -2,8 +2,8 @@
 //
 // As text, so that they can be kept in a table column. Format 1 answers yes or no, format 2 chooses one of
 // several categories:
-//   vai-rule 1 model=minilm dimensions=384 threshold=0.5 bias=-1.25 weights=0.5,-0.25,... end
-//   vai-rule 2 model=minilm dimensions=384 categories=3 names=invoice,lost%20card,other weights=BASE64 end
+//   vai-rule 1 model=e5-small dimensions=384 threshold=0.5 bias=-1.25 weights=0.5,-0.25,... end
+//   vai-rule 2 model=e5-small dimensions=384 categories=3 names=invoice,lost%20card,other weights=BASE64 end
 // In format 1 every number has 9 digits. model is - if it was not given.
 // In format 2 the names are in the order of their bytes; a space, a comma, % and control characters are written
 // as %XX. The weights are 32-bit floating point numbers, lowest byte first: for each dimension one per

@@ -1,6 +1,6 @@
 -- Every function of vai on one small set of support tickets. All examples of README.md and BLOG.md come from this file.
 -- Run it with: vsql -f examples/all_functions.sql
--- Parts 8 and 9 need the optional libraries (vai.classify, vai.rerank), part 10 needs scripts/install_concepts.sh.
+-- Parts 10 and 11 need the optional libraries (vai.classify, vai.rerank), part 12 needs scripts/install_concepts.sh.
 -- It works in a schema of its own, vai_demo, and leaves it there. Remove it with: DROP SCHEMA vai_demo CASCADE;
 \set ON_ERROR_STOP on
 \pset footer off
@@ -8,7 +8,7 @@ CREATE SCHEMA IF NOT EXISTS vai_demo;
 SET SEARCH_PATH TO vai_demo, public;
 DROP TABLE IF EXISTS tickets, new_tickets, ticket_vec, marks, topics, rules, articles CASCADE;
 
-\echo '== 1. vai.embed'
+\echo '== 1. the data, and a search for characters'
 CREATE TABLE tickets (id INT, region VARCHAR(10), body VARCHAR(4000), vec ARRAY[FLOAT, 384] DEFAULT vai.embed(body));
 COPY tickets (id, region, body) FROM STDIN DELIMITER '|' ABORT ON ERROR;
 1|North|My parcel never arrived
@@ -27,26 +27,30 @@ COPY tickets (id, region, body) FROM STDIN DELIMITER '|' ABORT ON ERROR;
 14|South|Ich kündige meinen Vertrag zum Monatsende
 15|East|Your competitor offers the same for half the price, so goodbye
 16|North|How do I cancel one item in my order?
+17|East|החלטתי לעבור לחברה אחרת
+18|South|החבילה שלי עדיין לא הגיעה
+19|North|أريد إنهاء عقدي والانتقال إلى شركة أخرى
+20|East|لا أستطيع الدخول إلى حسابي
 \.
-SELECT id, body, ROUND(COSINE_SIMILARITY(vec, vai.embed('I cannot sign in')), 2) AS similarity
-FROM tickets ORDER BY similarity DESC LIMIT 3;
-
-\echo '== 0. for comparison: a search for characters'
 SELECT id, body FROM tickets WHERE body ILIKE '%cancel%';
 
-\echo '== 2. vai.embed_rows'
+\echo '== 2. vai.embed'
+SELECT id, ROUND(COSINE_SIMILARITY(vec, vai.embed('I cannot log in to my account')), 2) AS similarity, body
+FROM tickets ORDER BY similarity DESC LIMIT 4;
+
+\echo '== 3. vai.embed_rows'
 CREATE TABLE new_tickets (id INT, body VARCHAR(4000));
 INSERT INTO new_tickets SELECT 101, 'The courier left my parcel in the rain' UNION ALL SELECT 102, 'I want to stop my subscription';
 CREATE TABLE ticket_vec AS SELECT vai.embed_rows(id, body) OVER (PARTITION BEST) FROM new_tickets;
 SELECT id, ARRAY_LENGTH(vec) AS dimensions, ROUND(vec[0], 3) AS first_number, ROUND(vec[1], 3) AS second_number FROM ticket_vec ORDER BY id;
 
-\echo '== 3. vai.suggest, first round'
+\echo '== 4. vai.suggest, first round'
 SELECT s.id, s.reason, ROUND(s.score, 2) AS score, t.body
 FROM (SELECT vai.suggest(id, COSINE_SIMILARITY(vec, vai.embed('I want to leave and cancel my contract'))
              USING PARAMETERS n = 6, first = true) OVER () FROM tickets) s
 JOIN tickets t USING (id) ORDER BY s.reason, s.score DESC;
 
-\echo '== 4. vai.learn, yes or no'
+\echo '== 5. vai.learn, yes or no'
 CREATE TABLE marks (body VARCHAR(4000), leaves BOOLEAN, vec ARRAY[FLOAT, 384] DEFAULT vai.embed(body));
 COPY marks (body, leaves) FROM STDIN DELIMITER '|' ABORT ON ERROR;
 I want to cancel my subscription|t
@@ -74,19 +78,25 @@ COMMIT;
 SELECT examples, positives, ROUND(cv_f1, 2) AS cv_f1, SUBSTR(rule, 1, 60) AS rule_starts_with
 FROM (SELECT vai.learn(vec, leaves) OVER () FROM marks) r;
 
-\echo '== 5. vai.matches and vai.predict'
-SELECT id, body, vai.matches(vec, rule) AS leaves, ROUND(vai.predict(vec, rule), 2) AS probability
-FROM tickets CROSS JOIN rules WHERE name = 'wants to leave' ORDER BY probability DESC LIMIT 7;
-SELECT region, COUNT(*) AS tickets_at_risk
-FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) GROUP BY region ORDER BY region;
+\echo '== 6. vai.predict'
+SELECT id, vai.matches(vec, rule) AS leaves, ROUND(vai.predict(vec, rule), 2) AS probability, body
+FROM tickets CROSS JOIN rules WHERE name = 'wants to leave' ORDER BY probability DESC LIMIT 9;
 
-\echo '== 6. vai.suggest, next round'
+\echo '== 7. vai.suggest, next round'
 SELECT s.id, s.reason, ROUND(s.score, 2) AS score, t.body
 FROM (SELECT vai.suggest(id, vai.predict(vec, rule) USING PARAMETERS n = 4) OVER ()
       FROM tickets CROSS JOIN rules WHERE name = 'wants to leave') s
 JOIN tickets t USING (id) ORDER BY s.reason DESC, s.id;
 
-\echo '== 7. vai.learn with categories, vai.category'
+\echo '== 8. learn again, vai.matches'
+INSERT INTO marks (body, leaves, vec) SELECT body, id = 19, vec FROM tickets WHERE id IN (2, 9, 18, 19);
+UPDATE rules SET rule = (SELECT rule FROM (SELECT vai.learn(vec, leaves) OVER () FROM marks) r) WHERE name = 'wants to leave';
+COMMIT;
+SELECT region, COUNT(*) AS tickets_at_risk
+FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) GROUP BY region ORDER BY region;
+SELECT id, region, body FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) ORDER BY id;
+
+\echo '== 9. vai.learn with categories, vai.category'
 CREATE TABLE topics (body VARCHAR(4000), topic VARCHAR(50), vec ARRAY[FLOAT, 384] DEFAULT vai.embed(body));
 COPY topics (body, topic) FROM STDIN DELIMITER '|' ABORT ON ERROR;
 The courier never came|delivery
@@ -113,16 +123,16 @@ Delete my account, I will not come back|leaving
 INSERT INTO rules SELECT 'topic', rule FROM (SELECT vai.learn(vec, topic) OVER () FROM topics) r;
 COMMIT;
 SELECT examples, categories, ROUND(cv_accuracy, 2) AS cv_accuracy FROM (SELECT vai.learn(vec, topic) OVER () FROM topics) r;
-SELECT id, body, vai.category(vec, rule) AS topic, ROUND(vai.predict(vec, rule), 2) AS probability
+SELECT id, vai.category(vec, rule) AS topic, ROUND(vai.predict(vec, rule), 2) AS probability, body
 FROM tickets CROSS JOIN rules WHERE name = 'topic' ORDER BY id;
 
-\echo '== 8. vai.classify'
-SELECT c.id, t.body, c.category, ROUND(c.probability, 2) AS probability
+\echo '== 10. vai.classify'
+SELECT c.id, c.category, ROUND(c.probability, 2) AS probability, t.body
 FROM (SELECT vai.classify(id, body USING PARAMETERS categories = 'delivery problem|invoice or payment|login problem|customer wants to leave')
              OVER (PARTITION BY MOD(HASH(id), 16)) FROM tickets) c
 JOIN tickets t USING (id) ORDER BY c.id;
 
-\echo '== 9. vai.rerank'
+\echo '== 11. vai.rerank'
 CREATE TABLE articles (id INT, body VARCHAR(4000), vec ARRAY[FLOAT, 384] DEFAULT vai.embed(body));
 COPY articles (id, body) FROM STDIN DELIMITER '|' ABORT ON ERROR;
 1|Refunds are paid to the card you used. The money is usually there five working days after we receive the item.
@@ -141,9 +151,9 @@ SELECT ROW_NUMBER() OVER (ORDER BY r.score DESC) AS place, b.place_before, ROUND
 FROM (SELECT vai.rerank(id, query, body) OVER (PARTITION BY MOD(HASH(id), 16)) FROM best) r JOIN best b USING (id)
 WHERE r.score IS NOT NULL ORDER BY place;
 
-\echo '== 10. vai.concept_rules'
+\echo '== 12. vai.concept_rules'
 SELECT concept, version, model FROM vai.concept_rules ORDER BY concept;
 SELECT s.id, s.reason, ROUND(s.score, 2) AS score, t.body
 FROM (SELECT vai.suggest(id, vai.predict(vec, rule) USING PARAMETERS n = 6, first = true) OVER ()
-      FROM tickets CROSS JOIN vai.concept_rules WHERE concept = 'churn_threat' AND model = 'minilm') s
+      FROM tickets CROSS JOIN vai.concept_rules WHERE concept = 'churn_threat' AND model = 'e5-small') s
 JOIN tickets t USING (id) ORDER BY s.reason, s.score DESC;

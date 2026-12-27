@@ -136,7 +136,7 @@ table `vai.concept_rules (concept, version, model, rule)`. `matches` then works 
 **8. Own training code.** `LOGISTIC_REG` refuses array columns, and refuses 200 examples with 384 columns. A transform function is enough; an aggregate
 cannot read arrays without a server crash (found in the vvector project).
 
-**8a. Method of `learn`:** logistic regression as in scikit-learn with C = 10 and balanced class weights, threshold 0.5; the settings of the quality test, fixed.
+**8a. Method of `learn`:** logistic regression as in scikit-learn with balanced class weights and threshold 0.5. C = 7.5 / spread, where the spread is the mean squared distance of the examples to their mean. The quality test with `minilm` used C = 10, which is about the same for that model. `e5-small` puts all texts close together, so with C = 10 its probabilities stayed near 0.5 (quality/spread.py).
 Probabilities agree with scikit-learn to 4e-9.
 
 - **Every vector is scaled to length 1**, in `learn`, `predict` and `matches`. The vectors of `minilm` have a length of about 5, and the settings are only right for length 1. So

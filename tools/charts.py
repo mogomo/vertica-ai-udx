@@ -43,17 +43,17 @@ def chart(name, title, subtitle, groups, legend, note):
 
 chart("learn", "A few marked examples come close to a large language model",
       "Ten yes/no questions on customer texts. Mean F1 in percent, higher is better.",
-      [(None, [("learn, 50 examples", 70.2, BLUE), ("learn, 200 examples", 83.1, BLUE), ("learn, 1,000 examples", 88.3, BLUE),
+      [(None, [("learn, 50 examples", 76.0, BLUE), ("learn, 200 examples", 86.7, BLUE), ("learn, 1,000 examples", 90.4, BLUE),
                ("hosted LLM, reads every row", 89.8, ORANGE)])],
       [("the method of vai.learn, on a CPU", BLUE), ("hosted LLM, no examples", ORANGE)],
       "Public data: Banking77, ABCD, CFPB. Examples chosen in rounds, as vai.suggest does. Measured with the same method in Python.")
-chart("rerank", "Reranking puts the right passage on top",
+chart("rerank", "Search by meaning in three languages",
       "Search in 488 passages, 150 questions per language. nDCG@10 in percent, higher is better.",
-      [("English", [("embed", 84.7, "#9cc3f2"), ("embed, then rerank", 96.3, BLUE)]),
-       ("Hebrew", [("embed", 66.2, "#9cc3f2"), ("embed, then rerank", 82.1, BLUE)])],
+      [(name, [("embed", a, "#9cc3f2"), ("embed, then rerank", b, BLUE)]) for name, a, b in (("English", 96.3, 97.8), ("Hebrew", 87.1, 92.8), ("Arabic", 83.7, 94.2))],
       [], "Public data: Belebele. Everything in SQL: embed, the 20 most similar passages, rerank.")
 chart("categories", "The right category, with and without examples",
-      "Four sets of short texts, 8 or 10 categories, 200 texts each. Percent right, higher is better.",
+      "Five sets of short texts, 8 or 10 categories, 200 texts each. Percent right, higher is better.",
       [(name, [("learn, 20 examples each", a, BLUE), ("classify, no examples", b, GREEN)]) for name, a, b in
-       (("Bank messages", 97.5, 91.0), ("Shop chats", 97.5, 90.0), ("Voice commands, English", 93.5, 87.5), ("Voice commands, Hebrew", 84.5, 84.0))],
+       (("Bank messages, English", 97.0, 91.0), ("Shop chats, English", 99.0, 90.0), ("Voice commands, English", 91.5, 87.5), ("Voice commands, Hebrew", 87.5, 84.0),
+        ("Voice commands, Arabic", 88.0, 76.5))],
       [("vai.learn and vai.category", BLUE), ("vai.classify", GREEN)], "Public data: Banking77, ABCD, MASSIVE. Everything in SQL.")

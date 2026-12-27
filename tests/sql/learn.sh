@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Tests of vai.learn, vai.predict, vai.matches, vai.category and vai.suggest, after make deploy.
 #
-#   tests/sql/learn.sh [MODEL]     default: minilm
+#   tests/sql/learn.sh [MODEL]     default: e5-small
 #
 # The texts are the first 140 of the embedding tests: ten messages of customers in 14 languages. Text id % 10 has
 # the same meaning in every language; 4 asks for a refund and 7 says that the invoice is wrong.
 . "$(dirname "$0")/lib.sh"
-MODEL="${1:-minilm}"
+MODEL="${1:-e5-small}"
 P="USING PARAMETERS model = '$MODEL'"
 
 vsql -X -q -v ON_ERROR_STOP=1 >/dev/null <<S || exit 1
 CREATE SCHEMA vai_test;
 CREATE TABLE vai_test.ref (id INT, body LONG VARCHAR(100000), vec VARCHAR(65000)) SEGMENTED BY HASH(id) ALL NODES;
-COPY vai_test.ref FROM LOCAL 'tests/data/reference_minilm.txt.gz' GZIP DELIMITER E'\001' RECORD TERMINATOR E'\002' NO ESCAPE NULL 'none' ABORT ON ERROR DIRECT;
+COPY vai_test.ref FROM LOCAL 'tests/data/reference_e5-small.txt.gz' GZIP DELIMITER E'\001' RECORD TERMINATOR E'\002' NO ESCAPE NULL 'none' ABORT ON ERROR DIRECT;
 CREATE TABLE vai_test.msg AS SELECT id, id % 10 IN (4, 7) AS money, id // 10 % 2 = 0 AS marked, vec
     FROM (SELECT vai.embed_rows(id, body $P) OVER (PARTITION BEST) FROM vai_test.ref WHERE id < 140) e;
 -- The names have a space, a comma, quotes, %, = and Hebrew letters.

@@ -30,8 +30,8 @@ The exact borders are in the first line of each file in `concepts/`. The file fo
 After `make deploy`, in the top folder of the project:
 
 ```
-scripts/install_concepts.sh            # one model is installed
-scripts/install_concepts.sh minilm     # several are installed: name one
+scripts/install_concepts.sh              # one model is installed
+scripts/install_concepts.sh e5-small     # several are installed: name one
 ```
 
 It needs only bash and `vsql`, with the same environment variables as `make deploy`. It embeds the examples with the installed model, learns one
@@ -59,7 +59,7 @@ score, the other half are random.
 SELECT s.id, s.reason, t.body
 FROM (SELECT vai.suggest(id, score USING PARAMETERS n = 20, first = true) OVER ()
       FROM (SELECT id, vai.predict(vec, rule) AS score FROM ticket_vec CROSS JOIN vai.concept_rules
-            WHERE concept = 'legal_threat' AND model = 'minilm') p) s
+            WHERE concept = 'legal_threat' AND model = 'e5-small') p) s
 JOIN tickets t ON t.id = s.id;
 ```
 
@@ -76,7 +76,7 @@ again without the marked rows.
 
 ```sql
 INSERT INTO my_rules SELECT 'legal', rule
-FROM (SELECT vai.learn(vec, label USING PARAMETERS model = 'minilm') OVER () FROM ticket_vec JOIN ticket_marks USING (id)) r;
+FROM (SELECT vai.learn(vec, label USING PARAMETERS model = 'e5-small') OVER () FROM ticket_vec JOIN ticket_marks USING (id)) r;
 COMMIT;
 
 SELECT COUNT(*) FROM ticket_vec WHERE vai.matches(vec, (SELECT rule FROM my_rules WHERE name = 'legal'));
@@ -90,15 +90,15 @@ FROM (SELECT id, vai.predict(vec, rule) AS score FROM ticket_vec CROSS JOIN my_r
       WHERE name = 'legal' AND id NOT IN (SELECT id FROM ticket_marks)) p;
 ```
 
-What the start is worth, measured on two public data sets with 10 questions (version 0.2.0, mean F1):
+What the start is worth, measured on two public data sets with 10 questions (version 0.2.0, model `e5-small`, mean F1):
 
 | First rows to mark chosen by | 50 marked rows | 200 marked rows |
 |---|---|---|
-| a one-line description of the question | 64.4 | 88.2 |
-| the concept | 77.6 | 91.6 |
+| a one-line description of the question | 68.4 | 92.2 |
+| the concept | 78.7 | 92.2 |
 
-The gain is uneven. It was large for three questions where the description found almost nothing, and between -6 and +7 points for the other
-seven. There was no fitting data for `legal_threat`, `praise`, `request_for_human` and `urgent_request`.
+So a concept helps at the start, with few marked rows. With the model `minilm` it was 64.4 and 77.6 with 50 rows, 88.2 and 91.6 with 200. The gain was uneven
+there: large for three questions where the description found almost nothing, and between -6 and +7 points for the other seven. There was no fitting data for `legal_threat`, `praise`, `request_for_human` and `urgent_request`.
 
 Do not add the examples of the pack to your marked rows: the result was a little worse.
 

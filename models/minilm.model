@@ -1,25 +1,15 @@
-# paraphrase-multilingual-MiniLM-L12-v2, 8-bit weights. More than 50 languages.
-#
-# How to describe another model: copy this file to NAME.model, change the values, then
-#   scripts/get_models.sh NAME && make deploy MODELS=NAME
+# paraphrase-multilingual-MiniLM-L12-v2, 8-bit weights. More than 50 languages. A fast alternative; e5-small is better in Hebrew, Arabic and search.
+# The keys are explained in e5-small.model.
 
 dimensions = 384
-# Longer texts are cut. Special tokens count.
 max_tokens = 128
-# From one vector per token to one per text: mean, or cls (the first token)
 pooling = mean
-# yes: scale the vector to length 1
 normalize = no
-# Put before every text, in quotes: some models need "query: "
 prefix = ""
 pad_token = <pad>
-# Texts in one call of the model. Must be 1 for 8-bit models: they compute the scaling from the whole
-# batch, so a text would get another vector in other company.
 batch = 1
-# Working memory of one function instance. Vertica decides from it how many instances run on a node.
 memory_mb = 64
 
-# For scripts/get_models.sh
 source_url = https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42
 source_onnx = onnx/model_qint8_avx512_vnni.onnx
 source_onnx_sha256 = 783fea82d71a58179b830a4dbd2d58447e640609e98eedf9ffa12622d375a672

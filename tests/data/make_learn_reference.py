@@ -38,8 +38,9 @@ else:
     other = rng.permutation(other)[:500] if several else other[:500]
     x, y, use = x[np.r_[train, other]], y[np.r_[train, other]], np.arange(len(train) + len(other)) < len(train)
 unit = x / np.linalg.norm(x, axis=1, keepdims=True)
-# alpha = 1 / C
-model = LogisticRegression(alpha=0.1, class_weight="balanced", solver="newton-cholesky", tol=1e-12, max_iter=1000).fit(unit[use], y[use])
+# as in src/engine/learner.h; alpha = 1 / C
+spread = max(((unit[use] - unit[use].mean(0)) ** 2).sum(1).mean(), 0.05)
+model = LogisticRegression(alpha=spread / 7.5, class_weight="balanced", solver="newton-cholesky", tol=1e-12, max_iter=1000).fit(unit[use], y[use])
 p = model.predict_proba(unit)
 p = p if several else p[:, 1:]
 with open(out, "w") as f:

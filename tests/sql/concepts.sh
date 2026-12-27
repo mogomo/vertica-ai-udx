@@ -2,13 +2,13 @@
 # Tests of scripts/install_concepts.sh and of the example in pack/README.md, after make deploy. Leaves the concept
 # rules installed.
 #
-#   tests/sql/concepts.sh [MODEL]     default: minilm
+#   tests/sql/concepts.sh [MODEL]     default: e5-small
 #
 # The example runs on the first 140 texts of the embedding tests: ten messages of customers in 14 languages, none of
 # them from the pack. Text id % 10 has the same meaning in every language; 4 asks for a refund.
 TEST_SCHEMA=vai_concepts_test
 . "$(dirname "$0")/lib.sh"
-MODEL="${1:-minilm}"
+MODEL="${1:-e5-small}"
 P="USING PARAMETERS model = '$MODEL'"
 RULES="SELECT COUNT(*), COUNT(DISTINCT concept), SUM(HASH(concept, version, rule) % 1000000007) FROM vai.concept_rules WHERE model = '$MODEL' AND concept <> 'vai_test_own'"
 
@@ -28,7 +28,7 @@ CREATE TABLE vai_concepts_test.pack (concept VARCHAR(100), label VARCHAR(10), ki
 COPY vai_concepts_test.pack FROM LOCAL 'pack/concepts/*.jsonl' PARSER FJSONPARSER(record_terminator = E'\n', suppress_warnings = 'true') ABORT ON ERROR;
 CREATE TABLE vai_concepts_test.typical AS SELECT vai.embed_rows(concept, "text" $P) OVER (PARTITION BEST) FROM vai_concepts_test.pack WHERE kind = 'typical';
 CREATE TABLE vai_concepts_test.tickets (id INT, body LONG VARCHAR(100000), vec VARCHAR(65000));
-COPY vai_concepts_test.tickets FROM LOCAL 'tests/data/reference_minilm.txt.gz' GZIP DELIMITER E'\001' RECORD TERMINATOR E'\002' NO ESCAPE NULL 'none' ABORT ON ERROR;
+COPY vai_concepts_test.tickets FROM LOCAL 'tests/data/reference_e5-small.txt.gz' GZIP DELIMITER E'\001' RECORD TERMINATOR E'\002' NO ESCAPE NULL 'none' ABORT ON ERROR;
 CREATE TABLE vai_concepts_test.ticket_vec AS SELECT vai.embed_rows(id, body $P) OVER (PARTITION BEST) FROM vai_concepts_test.tickets WHERE id < 140;
 CREATE TABLE vai_concepts_test.examples (id INT, label BOOLEAN);
 -- Step 1 and 2 of the example. The person who marks is replaced by the known meaning of the texts.

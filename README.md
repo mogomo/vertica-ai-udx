@@ -10,6 +10,8 @@ categories, and put the best search results first.
 
 Small open models run **inside Vertica, on the CPU**. There is no LLM server to run, no GPU, no Python and no fee per call, and no text leaves the database.
 
+**Tested in English, Hebrew and Arabic**, see [the results](#english-hebrew-and-arabic). The authors of the default model name about 100 languages.
+
 ```sql
 SELECT region, COUNT(*) AS tickets_at_risk
 FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) GROUP BY region ORDER BY region;
@@ -17,16 +19,17 @@ FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants 
 ```
  region | tickets_at_risk
 --------+-----------------
- East   |               2
- North  |               1
+ East   |               3
+ North  |               2
  South  |               1
 ```
 
-*How many customers may leave, by region? The rule `wants to leave` was learned from 18 marked English sentences. It finds the German ticket too.*
+*How many customers may leave, by region? The rule `wants to leave` was learned from 22 marked sentences, 19 of them English. It finds the customers who wrote in German,
+Hebrew and Arabic too.*
 
 ## The need
 
-**A database finds, counts and joins text. It does not understand it.** Among sixteen support tickets, four come from customers who want to leave. The classic
+**A database finds, counts and joins text. It does not understand it.** Among twenty support tickets, six come from customers who want to leave. The classic
 search finds none of them. It finds somebody who wants to change an order:
 
 ```sql
@@ -38,7 +41,7 @@ SELECT id, body FROM tickets WHERE body ILIKE '%cancel%';
  16 | How do I cancel one item in my order?
 ```
 
-The four who leave write "I am moving to another provider next month" or "Ich kündige meinen Vertrag zum Monatsende".
+The six who leave write "I am moving to another provider next month" or "Ich kündige meinen Vertrag zum Monatsende", and two of them write in Hebrew and in Arabic.
 
 **A large language model understands more, but it reads every row again for every question.** A local 26B model needed about half a second per short message on our
 workstation. For 100,000 messages, one after another, that is about 12 hours, for one question. A hosted model is a contract, a bill, and a copy of your customers'
@@ -53,7 +56,7 @@ row. This is the only slow computation, and it happens once per text. After that
 
 | The need | The answer in this repository |
 |---|---|
-| Find texts by meaning, in any of 50+ languages | `embed`, `embed_rows` |
+| Find texts by meaning, in English, Hebrew, Arabic and many other languages | `embed`, `embed_rows` |
 | Teach the database your own question | `learn`: mark examples, get a rule |
 | Mark as few examples as possible | `suggest` picks the rows worth marking, ready-made concepts give a head start |
 | Use the question in every report | `matches`, `category`, `predict` in ordinary SQL |
@@ -72,8 +75,9 @@ Core Ultra 7 165H, 22 threads, Vertica 26.4 on one node).
 
 | What | Measured |
 |---|---:|
-| `embed_rows`, short texts of about 60 bytes | 1,951 texts per second |
-| `embed`, one search text | 11 ms |
+| `embed_rows`, short texts of about 55 bytes | 1,728 texts per second |
+| `embed_rows`, texts of about 560 bytes | 143 texts per second |
+| `embed`, one search text | 23 ms |
 | `learn`, 200 examples | 0.07 s |
 | `matches` on 100,000 rows | 0.35 s |
 | `category` on 100,000 rows, 10 categories | 1.0 s |
@@ -89,35 +93,47 @@ One million short texts are embedded in about 10 minutes (calculated).
 
 | Ten questions on bank messages, shop chats and consumer complaints | Mean F1 |
 |---|---:|
-| `learn`, 1,000 examples | **88.3** |
-| `learn`, 200 examples | 83.1 |
-| `learn`, 50 examples | 70.2 |
+| `learn`, 1,000 examples | **90.4** |
+| `learn`, 200 examples | 86.7 |
+| `learn`, 50 examples | 76.0 |
 | Claude Opus 5.6, no examples, reads every row | 89.8 |
 
-- **Short messages and chats are the strength:** with 200 examples, 3.5 points behind the LLM.
-- **Long complaints are not:** about 20 points behind. The default model reads the first 80 to 100 words.
-- **Our own limit was missed.** Before the test we allowed a gap of 5 points with 200 examples. It was 6.7 (95% interval 4.7 to 8.9). The run with 1,000 examples came later.
-- On two questions `learn` was better than the LLM, because it learned how the people who labelled the data draw the border. Without these two the gap is about 11.
-- The ten questions were measured with the same method in Python. For one question we repeated everything with the SQL functions: 82.8 and 83.3 in SQL, 83.7 in Python.
-- On the same messages, Hebrew reached 77.9 and English 87.8.
+- **With 1,000 examples `learn` is level with the LLM**, with 200 it is 3.1 points behind (95% interval 0.9 to 5.3).
+- **Short messages and chats are the strength:** 90.2 with 200 examples, the LLM 91.1.
+- **Long complaints are not:** 72.4 with 200 examples and 77.7 with 1,000, the LLM 84.7.
+- On two questions `learn` was much better than the LLM, because it learned how the people who labelled the data draw the border. Without these two it is 7.3 points behind
+  with 200 examples, and 3.3 with 1,000.
+- **This is the second run on these questions.** Before the first one we allowed a gap of 5 points with 200 examples. The first default model, `minilm`, missed it with 6.7. We then
+  changed the default model and adjusted `learn` to it. Both choices were made on other data.
+- The ten questions were measured with the same method in Python. With `minilm` we repeated one of them with the SQL functions: 82.8 and 83.3 in SQL, 83.7 in Python.
 
 ### Categories
 
-![Percent right in four sets of texts: learn with 20 examples per category, and classify without examples](docs/charts/categories.svg)
+![Percent right in five sets of texts: learn with 20 examples per category, and classify without examples](docs/charts/categories.svg)
 
-| 200 texts from each set, 8 or 10 categories | Bank messages | Shop chats | Voice commands, English | Voice commands, Hebrew | Mean |
-|---|---:|---:|---:|---:|---:|
-| `learn`, 20 examples per category | 97.5 | 97.5 | 93.5 | 84.5 | **93.3** |
-| `classify`, no examples | 91.0 | 90.0 | 87.5 | 84.0 | **88.1** |
+Mean of the five sets: `learn` with 20 examples per category **92.6%**, `classify` without examples **85.8%**.
 
 ### Search
 
-![Quality of the search in English and Hebrew, with embed alone and with embed and rerank](docs/charts/rerank.svg)
+![Quality of the search in English, Hebrew and Arabic, with embed alone and with embed and rerank](docs/charts/rerank.svg)
 
-| nDCG@10, 488 passages, 150 questions per language | English | Hebrew |
-|---|---:|---:|
-| `embed` | 84.7 | 66.2 |
-| `embed`, then `rerank` of the best 20 | **96.3** | **82.1** |
+### English, Hebrew and Arabic
+
+The same texts in all three languages:
+
+| | English | Hebrew | Arabic |
+|---|---:|---:|---:|
+| Search, `embed` (nDCG@10) | 96.3 | 87.1 | 83.7 |
+| Search, `embed`, then `rerank` of the best 20 | **97.8** | **92.8** | **94.2** |
+| Categories, `learn` with 20 examples each (percent right) | **91.5** | **87.5** | **88.0** |
+| Categories, `classify` without examples (percent right) | 87.5 | 84.0 | 76.5 |
+| A yes/no question, `learn` with 200 examples (F1) | 88.5 | 82.4 | 76.7 |
+| The same question, 1,000 examples | **91.7** | **87.6** | **85.8** |
+
+- Search and categories were measured in SQL, the yes/no question with the same method in Python. The search texts are in standard Arabic, the others in everyday Arabic from Saudi Arabia.
+- **In Arabic, mark more examples for a yes/no question.** We allowed 5 points below Hebrew. With 200 examples it was 5.7, with 1,000 it was 1.8.
+- In Arabic, prefer `learn` to `classify`.
+- The ready-made concepts have examples in English and Hebrew only.
 
 ### The same results as the originals
 
@@ -127,7 +143,7 @@ One million short texts are embedded in about 10 minutes (calculated).
 
 ### Limits to know
 
-- **Long texts:** only the start is read. Split them, or use an LLM.
+- **Long texts:** only the start is read, about 320 to 400 English words. Split them, or use an LLM.
 - **One text at a time:** no summaries, no free questions, no extraction of names or dates.
 - **Your texts differ from public data.** Keep some marked rows aside and check your rule on them.
 - **Not tested yet:** aarch64, many long texts at the same time, nodes added after the installation, backup and restore of a database with the library.
@@ -203,8 +219,10 @@ GRANT SELECT ON vai.concept_rules TO some_user;      -- only for the ready-made 
 
 - **No network on the node?** Run `scripts/get_models.sh --download_only` on another machine, copy the folder `third_party/download` to the node, then run
   `scripts/get_models.sh --from=DIR` there.
-- **Several embedding models?** `scripts/get_models.sh minilm e5-small`, then `make deploy MODELS="minilm e5-small"`. Name one in each call:
-  `USING PARAMETERS model = 'minilm'`.
+- **Another embedding model?** `minilm` is a little faster, and weaker in Hebrew, in Arabic and in search: `scripts/get_models.sh minilm`, then
+  `make deploy MODELS=minilm`. Vectors of different models do not fit together: embed your texts and learn your rules again.
+- **Several embedding models?** `scripts/get_models.sh e5-small minilm`, then `make deploy MODELS="e5-small minilm"`. Name one in each call:
+  `USING PARAMETERS model = 'e5-small'`.
 
 ### Remove it
 
@@ -235,7 +253,8 @@ make undeploy_classify      # only vai.classify
 
 | Model | For | Size | License |
 |---|---|---:|---|
-| paraphrase-multilingual-MiniLM-L12-v2, 8 bit | `embed`, `embed_rows` | 118 MB | Apache 2.0 |
+| multilingual-e5-small, 8 bit (`e5-small`) | `embed`, `embed_rows` | 118 MB | MIT |
+| paraphrase-multilingual-MiniLM-L12-v2, 8 bit (`minilm`) | the same, a faster alternative (optional) | 118 MB | Apache 2.0 |
 | multilingual-reranker-small, 8 bit | `rerank` (optional) | 268 MB | Apache 2.0 |
 | gliner2-multi-v1 | `classify` (optional) | 1.1 GB | Apache 2.0 |
 
@@ -274,7 +293,7 @@ What holds for all functions:
 
 ### The data of the examples
 
-Sixteen support tickets in English, German and French. The column `vec` fills itself:
+Twenty support tickets in English, German, French, Hebrew and Arabic. The column `vec` fills itself:
 
 ```sql
 CREATE SCHEMA vai_demo;
@@ -299,6 +318,10 @@ COPY tickets (id, region, body) FROM STDIN DELIMITER '|' ABORT ON ERROR;
 14|South|Ich kündige meinen Vertrag zum Monatsende
 15|East|Your competitor offers the same for half the price, so goodbye
 16|North|How do I cancel one item in my order?
+17|East|החלטתי לעבור לחברה אחרת
+18|South|החבילה שלי עדיין לא הגיעה
+19|North|أريد إنهاء عقدي والانتقال إلى شركة أخرى
+20|East|لا أستطيع الدخول إلى حسابي
 \.
 ```
 
@@ -316,30 +339,33 @@ vai.embed( text [ USING PARAMETERS model = 'name', max_tokens = n ] )
 |---|---|---|
 | `text` | | the text |
 | `model` | the installed model | name of the model; needed only if several are installed |
-| `max_tokens` | the limit of the model, 128 | read at most this many tokens; 128 are about 80 to 100 English words |
+| `max_tokens` | the limit of the model, 512 | read at most this many tokens; 512 are about 320 to 400 English words |
 
 **Returns** `ARRAY[FLOAT, 384]`. NULL for a NULL text.
 
-**Use it for** a search text, for new rows as a column `DEFAULT`, and for small sets. For a whole table, `embed_rows` is about 7 times faster.
+**Use it for** a search text, for new rows as a column `DEFAULT`, and for small sets. For a whole table, `embed_rows` is about 6 times faster.
 
-**Example.** Search for a problem, not for words. The search text is English; the best hit is French, and no hit contains the words "sign in":
+**Example.** Search for a problem, not for words. The search text is English, the best hit is Arabic, and no hit contains the words "log in":
 
 ```sql
-SELECT id, body, ROUND(COSINE_SIMILARITY(vec, vai.embed('I cannot sign in')), 2) AS similarity
-FROM tickets ORDER BY similarity DESC LIMIT 3;
+SELECT id, ROUND(COSINE_SIMILARITY(vec, vai.embed('I cannot log in to my account')), 2) AS similarity, body
+FROM tickets ORDER BY similarity DESC LIMIT 4;
 ```
 ```
- id |                         body                          | similarity
-----+-------------------------------------------------------+------------
-  9 | Je ne peux plus me connecter                          |       0.61
-  7 | I forgot my password and the reset mail does not come |       0.51
-  8 | The app says my account is locked                     |       0.46
+ id | similarity |                         body
+----+------------+-------------------------------------------------------
+ 20 |       0.95 | لا أستطيع الدخول إلى حسابي
+  8 |       0.92 | The app says my account is locked
+  9 |       0.91 | Je ne peux plus me connecter
+  7 |        0.9 | I forgot my password and the reset mail does not come
 ```
 
 **Good to know**
 
 - A column `DEFAULT vai.embed(body)` works with INSERT and COPY. An UPDATE of the text does not renew the vector: update the vector column too.
-- Longer texts are cut after `max_tokens`. The rest does not count.
+- **Compare similarities with each other, not with a fixed limit.** The default model puts all texts close together: here even unrelated ones reach about 0.8. The order is
+  what counts. For a yes or no, use `vai.learn`.
+- Longer texts are cut after `max_tokens`. The rest does not count. A smaller number makes long texts faster.
 - Another type of processor gives slightly different numbers. Search and rules work across them, but never compare vectors for equality.
 
 ### vai.embed_rows
@@ -375,8 +401,8 @@ SELECT id, ARRAY_LENGTH(vec) AS dimensions, ROUND(vec[0], 3) AS first_number, RO
 ```
  id  | dimensions | first_number | second_number
 -----+------------+--------------+---------------
- 101 |        384 |        0.522 |         0.196
- 102 |        384 |       -0.005 |        -0.358
+ 101 |        384 |         0.02 |         0.002
+ 102 |        384 |        0.029 |         0.009
 ```
 
 ### vai.suggest
@@ -403,9 +429,10 @@ vai.suggest( id, score [ USING PARAMETERS n = 10, first = false, seed = 1 ] ) OV
 - `random`: a random choice, so that nothing is overlooked.
 - `unsure`: close to 0.5, where the rule does not know. Only in later rounds.
 
-**Use it for** choosing the rows to mark. In our test, 200 well-chosen examples gave a mean F1 of 83, 200 random ones 73.
+**Use it for** choosing the rows to mark. In our test, 200 well-chosen examples gave a mean F1 of 87, 200 random ones 78.
 
-**Example, first round.** There is no rule yet, so a sentence describes the question:
+**Example, first round.** There is no rule yet, so an English sentence describes the question. The three rows with the reason `high` are
+customers who want to leave, in Arabic, English and German:
 
 ```sql
 SELECT s.id, s.reason, ROUND(s.score, 2) AS score, t.body
@@ -416,15 +443,16 @@ JOIN tickets t USING (id) ORDER BY s.reason, s.score DESC;
 ```
  id | reason | score |                    body
 ----+--------+-------+--------------------------------------------
- 14 | high   |  0.81 | Ich kündige meinen Vertrag zum Monatsende
- 13 | high   |  0.49 | Please close my account, I have had enough
- 16 | high   |  0.48 | How do I cancel one item in my order?
-  4 | random |  0.25 | You charged my card twice for one order
- 12 | random |  0.21 | Why is there an extra fee on my invoice?
-  2 | random |  0.16 | The box was empty when I opened it
+ 19 | high   |  0.92 | أريد إنهاء عقدي والانتقال إلى شركة أخرى
+ 13 | high   |   0.9 | Please close my account, I have had enough
+ 14 | high   |  0.89 | Ich kündige meinen Vertrag zum Monatsende
+  2 | random |  0.85 | The box was empty when I opened it
+  4 | random |  0.84 | You charged my card twice for one order
+ 12 | random |  0.83 | Why is there an extra fee on my invoice?
 ```
 
-**Example, next round.** Now with the rule from [`vai.learn`](#vailearn) below. It asks about tickets 5 and 16, exactly the two where the rule is least sure:
+**Example, next round.** Now with the rule from [`vai.learn`](#vailearn) below. It asks about tickets 9 and 18, exactly the two that the rule gets
+wrong, see [`vai.predict`](#vaipredict):
 
 ```sql
 SELECT s.id, s.reason, ROUND(s.score, 2) AS score, t.body
@@ -433,12 +461,12 @@ FROM (SELECT vai.suggest(id, vai.predict(vec, rule) USING PARAMETERS n = 4) OVER
 JOIN tickets t USING (id) ORDER BY s.reason DESC, s.id;
 ```
 ```
- id | reason | score |                    body
-----+--------+-------+--------------------------------------------
-  5 | unsure |  0.54 | I am moving to another provider next month
- 16 | unsure |  0.45 | How do I cancel one item in my order?
-  2 | random |  0.22 | The box was empty when I opened it
- 14 | high   |  0.89 | Ich kündige meinen Vertrag zum Monatsende
+ id | reason | score |                  body
+----+--------+-------+-----------------------------------------
+  9 | unsure |   0.5 | Je ne peux plus me connecter
+ 18 | unsure |  0.53 | החבילה שלי עדיין לא הגיעה
+  2 | random |  0.37 | The box was empty when I opened it
+ 19 | high   |  0.86 | أريد إنهاء عقدي والانتقال إلى شركة أخرى
 ```
 
 **Good to know**
@@ -510,7 +538,7 @@ FROM (SELECT vai.learn(vec, leaves) OVER () FROM marks) r;
 ```
  examples | positives | cv_f1 |                       rule_starts_with
 ----------+-----------+-------+--------------------------------------------------------------
-       18 |         8 |  0.53 | vai-rule 1 model=- dimensions=384 threshold=0.5 bias=-1.4114
+       18 |         8 |  0.94 | vai-rule 1 model=- dimensions=384 threshold=0.5 bias=-1.3676
 ```
 
 **Example, categories.** Five sentences for each of four topics. The rule goes into the same table:
@@ -549,7 +577,7 @@ SELECT examples, categories, ROUND(cv_accuracy, 2) AS cv_accuracy FROM (SELECT v
 ```
  examples | categories | cv_accuracy
 ----------+------------+-------------
-       20 |          4 |        0.85
+       20 |          4 |         0.9
 ```
 
 **Good to know**
@@ -579,7 +607,15 @@ vai.matches( vec, rule )
 
 **Use it for** `WHERE`, `CASE` and `GROUP BY`. 100,000 rows took 0.35 seconds.
 
-**Example.** How many customers may leave, by region? A question about meaning becomes ordinary SQL:
+**Example.** A person has marked the four tickets that [`vai.suggest`](#vaisuggest) asked about. Learn again, now from 22 examples:
+
+```sql
+INSERT INTO marks (body, leaves, vec) SELECT body, id = 19, vec FROM tickets WHERE id IN (2, 9, 18, 19);
+UPDATE rules SET rule = (SELECT rule FROM (SELECT vai.learn(vec, leaves) OVER () FROM marks) r) WHERE name = 'wants to leave';
+COMMIT;
+```
+
+How many customers may leave, by region? A question about meaning becomes ordinary SQL:
 
 ```sql
 SELECT region, COUNT(*) AS tickets_at_risk
@@ -588,12 +624,29 @@ FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants 
 ```
  region | tickets_at_risk
 --------+-----------------
- East   |               2
- North  |               1
+ East   |               3
+ North  |               2
  South  |               1
 ```
 
-These are tickets 5, 13, 14 and 15: all four customers who want to leave, and nobody else.
+And who are they?
+
+```sql
+SELECT id, region, body FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) ORDER BY id;
+```
+```
+ id | region |                              body
+----+--------+----------------------------------------------------------------
+  5 | North  | I am moving to another provider next month
+ 13 | East   | Please close my account, I have had enough
+ 14 | South  | Ich kündige meinen Vertrag zum Monatsende
+ 15 | East   | Your competitor offers the same for half the price, so goodbye
+ 17 | East   | החלטתי לעבור לחברה אחרת
+ 19 | North  | أريد إنهاء عقدي والانتقال إلى شركة أخرى
+```
+
+All six customers who want to leave, in four languages, and nobody else. Four of the tickets are among the examples now. Ticket 19 is one of them, but the first rule had
+already found it, see [`vai.predict`](#vaipredict).
 
 ### vai.predict
 
@@ -615,23 +668,25 @@ NULL if an argument is NULL.
 
 **Use it for** sorting by certainty, for a threshold of your own, and as the score for [`vai.suggest`](#vaisuggest).
 
-**Example.** The seven tickets with the highest probability. The rule learned from English sentences only, and the German ticket is at the top. Ticket 16 contains
-the word "cancel", and the rule still says no:
+**Example.** The nine tickets with the highest probability, with the first rule. It learned from 18 English sentences only, and all six customers who want to leave are at
+the top, in four languages. Tickets 18 and 9 are wrong, a late parcel and a login problem. Their probability is close to 0.5, so the rule is not sure of them:
 
 ```sql
-SELECT id, body, vai.matches(vec, rule) AS leaves, ROUND(vai.predict(vec, rule), 2) AS probability
-FROM tickets CROSS JOIN rules WHERE name = 'wants to leave' ORDER BY probability DESC LIMIT 7;
+SELECT id, vai.matches(vec, rule) AS leaves, ROUND(vai.predict(vec, rule), 2) AS probability, body
+FROM tickets CROSS JOIN rules WHERE name = 'wants to leave' ORDER BY probability DESC LIMIT 9;
 ```
 ```
- id |                              body                              | leaves | probability
-----+----------------------------------------------------------------+--------+-------------
- 14 | Ich kündige meinen Vertrag zum Monatsende                      | t      |        0.89
- 13 | Please close my account, I have had enough                     | t      |        0.77
- 15 | Your competitor offers the same for half the price, so goodbye | t      |         0.6
-  5 | I am moving to another provider next month                     | t      |        0.54
- 16 | How do I cancel one item in my order?                          | f      |        0.45
-  9 | Je ne peux plus me connecter                                   | f      |        0.43
-  8 | The app says my account is locked                              | f      |        0.34
+ id | leaves | probability |                              body
+----+--------+-------------+----------------------------------------------------------------
+ 19 | t      |        0.86 | أريد إنهاء عقدي والانتقال إلى شركة أخرى
+ 13 | t      |        0.77 | Please close my account, I have had enough
+ 14 | t      |        0.76 | Ich kündige meinen Vertrag zum Monatsende
+ 15 | t      |        0.71 | Your competitor offers the same for half the price, so goodbye
+ 17 | t      |        0.69 | החלטתי לעבור לחברה אחרת
+  5 | t      |        0.66 | I am moving to another provider next month
+ 18 | t      |        0.53 | החבילה שלי עדיין לא הגיעה
+  9 | t      |         0.5 | Je ne peux plus me connecter
+  8 | f      |        0.43 | The app says my account is locked
 ```
 
 ### vai.category
@@ -656,37 +711,43 @@ vai.category( vec, rule )
 **Example.** The topic of every ticket, with the probability next to it:
 
 ```sql
-SELECT id, body, vai.category(vec, rule) AS topic, ROUND(vai.predict(vec, rule), 2) AS probability
+SELECT id, vai.category(vec, rule) AS topic, ROUND(vai.predict(vec, rule), 2) AS probability, body
 FROM tickets CROSS JOIN rules WHERE name = 'topic' ORDER BY id;
 ```
 ```
- id |                              body                              |  topic   | probability
-----+----------------------------------------------------------------+----------+-------------
-  1 | My parcel never arrived                                        | delivery |        0.86
-  2 | The box was empty when I opened it                             | delivery |        0.42
-  3 | Mein Paket ist seit zwei Wochen verschwunden                   | delivery |         0.7
-  4 | You charged my card twice for one order                        | billing  |        0.71
-  5 | I am moving to another provider next month                     | leaving  |        0.49
-  6 | La facture de ce mois est fausse                               | delivery |        0.45
-  7 | I forgot my password and the reset mail does not come          | login    |        0.79
-  8 | The app says my account is locked                              | login    |        0.84
-  9 | Je ne peux plus me connecter                                   | login    |        0.53
- 10 | Thank you, the technician was great                            | delivery |        0.36
- 11 | Where is my order? It should have been here on Monday          | delivery |        0.82
- 12 | Why is there an extra fee on my invoice?                       | billing  |        0.91
- 13 | Please close my account, I have had enough                     | leaving  |        0.66
- 14 | Ich kündige meinen Vertrag zum Monatsende                      | leaving  |        0.79
- 15 | Your competitor offers the same for half the price, so goodbye | billing  |        0.55
- 16 | How do I cancel one item in my order?                          | leaving  |        0.56
+ id |  topic   | probability |                              body
+----+----------+-------------+----------------------------------------------------------------
+  1 | delivery |        0.72 | My parcel never arrived
+  2 | delivery |        0.46 | The box was empty when I opened it
+  3 | delivery |         0.5 | Mein Paket ist seit zwei Wochen verschwunden
+  4 | billing  |        0.61 | You charged my card twice for one order
+  5 | leaving  |        0.59 | I am moving to another provider next month
+  6 | billing  |        0.48 | La facture de ce mois est fausse
+  7 | login    |        0.58 | I forgot my password and the reset mail does not come
+  8 | login    |        0.77 | The app says my account is locked
+  9 | leaving  |        0.46 | Je ne peux plus me connecter
+ 10 | billing  |        0.31 | Thank you, the technician was great
+ 11 | delivery |        0.47 | Where is my order? It should have been here on Monday
+ 12 | billing  |        0.87 | Why is there an extra fee on my invoice?
+ 13 | leaving  |        0.59 | Please close my account, I have had enough
+ 14 | leaving  |        0.59 | Ich kündige meinen Vertrag zum Monatsende
+ 15 | leaving  |        0.46 | Your competitor offers the same for half the price, so goodbye
+ 16 | leaving  |         0.4 | How do I cancel one item in my order?
+ 17 | leaving  |         0.7 | החלטתי לעבור לחברה אחרת
+ 18 | billing  |        0.36 | החבילה שלי עדיין לא הגיעה
+ 19 | leaving  |        0.85 | أريد إنهاء عقدي والانتقال إلى شركة أخرى
+ 20 | login    |        0.73 | لا أستطيع الدخول إلى حسابي
 ```
 
-Read it with the probability. Of the 12 answers with 0.5 or more, 10 are right. Tickets 15 and 16 are wrong, and more examples are the cure: with 20 per category
-instead of 5, 93% were right in our tests.
+Read it with the probability. All 12 answers that show 0.5 or more are right. Tickets 9 and 18 are wrong, and both are below 0.5. More examples are the cure: with 20 per
+category instead of 5, 93% were right in our tests.
 
 **Good to know**
 
-- Every row gets a category, also one that fits none, such as ticket 10. Treat answers below 0.5 as "unknown":
+- Every row gets a category, also one that fits none, such as tickets 10 and 16. Treat answers below 0.5 as "unknown":
   `CASE WHEN vai.predict(vec, rule) >= 0.5 THEN vai.category(vec, rule) END`.
+- The probabilities grow with the number of examples. With 5 per category, about half of the texts reached 0.5 in our test. With 20 per category it was 82%, and
+  97.5% of those answers were right.
 
 ### vai.classify
 
@@ -712,39 +773,44 @@ vai.classify( id, text USING PARAMETERS categories = 'a|b|c' [, max_tokens = 512
 **Example.** The same tickets, with no example at all:
 
 ```sql
-SELECT c.id, t.body, c.category, ROUND(c.probability, 2) AS probability
+SELECT c.id, c.category, ROUND(c.probability, 2) AS probability, t.body
 FROM (SELECT vai.classify(id, body USING PARAMETERS categories = 'delivery problem|invoice or payment|login problem|customer wants to leave')
              OVER (PARTITION BY MOD(HASH(id), 16)) FROM tickets) c
 JOIN tickets t USING (id) ORDER BY c.id;
 ```
 ```
- id |                              body                              |        category         | probability
-----+----------------------------------------------------------------+-------------------------+-------------
-  1 | My parcel never arrived                                        | delivery problem        |           1
-  2 | The box was empty when I opened it                             | login problem           |         0.9
-  3 | Mein Paket ist seit zwei Wochen verschwunden                   | delivery problem        |        0.99
-  4 | You charged my card twice for one order                        | invoice or payment      |        0.89
-  5 | I am moving to another provider next month                     | customer wants to leave |           1
-  6 | La facture de ce mois est fausse                               | invoice or payment      |           1
-  7 | I forgot my password and the reset mail does not come          | login problem           |        0.87
-  8 | The app says my account is locked                              | login problem           |           1
-  9 | Je ne peux plus me connecter                                   | login problem           |           1
- 10 | Thank you, the technician was great                            | invoice or payment      |        0.69
- 11 | Where is my order? It should have been here on Monday          | delivery problem        |        0.91
- 12 | Why is there an extra fee on my invoice?                       | invoice or payment      |           1
- 13 | Please close my account, I have had enough                     | customer wants to leave |           1
- 14 | Ich kündige meinen Vertrag zum Monatsende                      | customer wants to leave |           1
- 15 | Your competitor offers the same for half the price, so goodbye | customer wants to leave |        0.86
- 16 | How do I cancel one item in my order?                          | customer wants to leave |        0.87
+ id |        category         | probability |                              body
+----+-------------------------+-------------+----------------------------------------------------------------
+  1 | delivery problem        |           1 | My parcel never arrived
+  2 | login problem           |         0.9 | The box was empty when I opened it
+  3 | delivery problem        |        0.99 | Mein Paket ist seit zwei Wochen verschwunden
+  4 | invoice or payment      |        0.89 | You charged my card twice for one order
+  5 | customer wants to leave |           1 | I am moving to another provider next month
+  6 | invoice or payment      |           1 | La facture de ce mois est fausse
+  7 | login problem           |        0.87 | I forgot my password and the reset mail does not come
+  8 | login problem           |           1 | The app says my account is locked
+  9 | login problem           |           1 | Je ne peux plus me connecter
+ 10 | invoice or payment      |        0.69 | Thank you, the technician was great
+ 11 | delivery problem        |        0.91 | Where is my order? It should have been here on Monday
+ 12 | invoice or payment      |           1 | Why is there an extra fee on my invoice?
+ 13 | customer wants to leave |           1 | Please close my account, I have had enough
+ 14 | customer wants to leave |           1 | Ich kündige meinen Vertrag zum Monatsende
+ 15 | customer wants to leave |        0.86 | Your competitor offers the same for half the price, so goodbye
+ 16 | customer wants to leave |        0.87 | How do I cancel one item in my order?
+ 17 | customer wants to leave |           1 | החלטתי לעבור לחברה אחרת
+ 18 | delivery problem        |           1 | החבילה שלי עדיין לא הגיעה
+ 19 | customer wants to leave |           1 | أريد إنهاء عقدي والانتقال إلى شركة أخرى
+ 20 | login problem           |           1 | لا أستطيع الدخول إلى حسابي
 ```
 
-Of the 14 tickets that fit a category, 13 are right, in three languages. The empty box (2) is wrong. Tickets 10 and 16 fit no category and get one anyway.
+Of the 18 tickets that fit a category, 17 are right, in five languages. The empty box (2) is wrong. Tickets 10 and 16 fit no category and get one anyway.
 
 **Good to know**
 
 - It is for choosing between categories, not for yes/no questions or negation.
 - It reads every text with a large model: 200 short texts took 5 to 9 seconds. For large tables use `vai.learn` and `vai.category`.
-- The authors of the model name English, French, German, Italian, Portuguese and Spanish. We also tested Hebrew: 84% right.
+- The authors of the model name English, French, German, Italian, Portuguese and Spanish. We also tested
+  Hebrew, 84% right, and Arabic, 76.5% right. For Arabic, `vai.learn` with 20 examples per category is the better choice: 88%.
 - If many texts fit no category, use `vai.learn` with a limit of 0.5: the probability of `vai.classify` hardly shows them.
 
 ### vai.rerank
@@ -795,10 +861,10 @@ WHERE r.score IS NOT NULL ORDER BY place;
  place | place_before | score |                                   article
 -------+--------------+-------+-----------------------------------------------------------------------------
      1 |            1 | 0.509 | To ask for a refund, open the order and choose Return an item. You need the
-     2 |            4 | 0.179 | Delivery takes two to four working days. You get a message with a link to f
+     2 |            3 | 0.179 | Delivery takes two to four working days. You get a message with a link to f
      3 |            6 | 0.102 | Refunds are paid to the card you used. The money is usually there five work
-     4 |            3 | 0.098 | You can change the delivery address until the parcel leaves our warehouse.
-     5 |            5 | 0.042 | Items on sale can be exchanged but not refunded.
+     4 |            5 | 0.098 | You can change the delivery address until the parcel leaves our warehouse.
+     5 |            4 | 0.042 | Items on sale can be exchanged but not refunded.
      6 |            2 | 0.019 | To close your account, write to us from the address you signed up with.
 ```
 
@@ -818,7 +884,7 @@ A table with ten ready-made rules for customer support, in English and Hebrew. `
 **Columns:** `concept`, `version`, `model`, `rule`. Use `rule` like a yes/no rule of your own.
 
 **Use it for** a better first round of `vai.suggest`. The rules are a starting point, not finished filters: your own marks decide what a question means.
-With 50 marked examples, the mean F1 rose from 64 to 78 when a concept chose the first rows.
+With 50 marked examples, the mean F1 rose from 68 to 79 when a concept chose the first rows. With 200 there was no difference.
 
 **Example.** What is there, and which tickets should be marked first for the question "who wants to leave?":
 
@@ -826,37 +892,37 @@ With 50 marked examples, the mean F1 rose from 64 to 78 when a concept chose the
 SELECT concept, version, model FROM vai.concept_rules ORDER BY concept;
 ```
 ```
-        concept         | version | model
-------------------------+---------+--------
- account_access_problem | 0.2.0   | minilm
- churn_threat           | 0.1.0   | minilm
- delivery_problem       | 0.1.0   | minilm
- legal_threat           | 0.3.0   | minilm
- payment_complaint      | 0.2.0   | minilm
- praise                 | 0.1.0   | minilm
- product_defect         | 0.2.0   | minilm
- refund_request         | 0.2.0   | minilm
- request_for_human      | 0.1.0   | minilm
- urgent_request         | 0.3.0   | minilm
+        concept         | version |  model
+------------------------+---------+----------
+ account_access_problem | 0.2.0   | e5-small
+ churn_threat           | 0.1.0   | e5-small
+ delivery_problem       | 0.1.0   | e5-small
+ legal_threat           | 0.3.0   | e5-small
+ payment_complaint      | 0.2.0   | e5-small
+ praise                 | 0.1.0   | e5-small
+ product_defect         | 0.2.0   | e5-small
+ refund_request         | 0.2.0   | e5-small
+ request_for_human      | 0.1.0   | e5-small
+ urgent_request         | 0.3.0   | e5-small
 ```
 ```sql
 SELECT s.id, s.reason, ROUND(s.score, 2) AS score, t.body
 FROM (SELECT vai.suggest(id, vai.predict(vec, rule) USING PARAMETERS n = 6, first = true) OVER ()
-      FROM tickets CROSS JOIN vai.concept_rules WHERE concept = 'churn_threat' AND model = 'minilm') s
+      FROM tickets CROSS JOIN vai.concept_rules WHERE concept = 'churn_threat' AND model = 'e5-small') s
 JOIN tickets t USING (id) ORDER BY s.reason, s.score DESC;
 ```
 ```
- id | reason | score |                              body
-----+--------+-------+----------------------------------------------------------------
- 14 | high   |  0.94 | Ich kündige meinen Vertrag zum Monatsende
- 15 | high   |  0.93 | Your competitor offers the same for half the price, so goodbye
-  5 | high   |  0.91 | I am moving to another provider next month
- 12 | random |  0.73 | Why is there an extra fee on my invoice?
-  4 | random |  0.41 | You charged my card twice for one order
-  2 | random |  0.01 | The box was empty when I opened it
+ id | reason | score |                    body
+----+--------+-------+--------------------------------------------
+  5 | high   |  0.88 | I am moving to another provider next month
+ 17 | high   |  0.88 | החלטתי לעבור לחברה אחרת
+ 19 | high   |  0.79 | أريد إنهاء عقدي والانتقال إلى شركة أخرى
+ 12 | random |  0.71 | Why is there an extra fee on my invoice?
+  4 | random |  0.09 | You charged my card twice for one order
+  2 | random |  0.07 | The box was empty when I opened it
 ```
 
-All three rows with the reason `high` are customers who want to leave.
+All three rows with the reason `high` are customers who want to leave. The pack has no Arabic examples, and the Arabic ticket is among them.
 
 ## Disclaimer
 
