@@ -56,6 +56,11 @@ texts outside the database.
 
 ## The answer
 
+<p align="center"><img src="docs/how_it_works.png" width="560" alt="How it works in three steps. Load: a small model reads every ticket and stores its meaning, and similar meanings get similar colors. Teach: marked examples, yes or no, become one learned rule, wants_to_leave. Ask: WHERE vai.matches(ticket_meaning, wants_to_leave) finds the two tickets from subscribers who want to leave."></p>
+
+*The whole idea in one picture: load, teach, ask. In the examples below, `ticket_text` is the column `body`, `ticket_meaning` is the column `vec`, and
+`wants_to_leave` is the column `rule`.*
+
 **Embed once, then ask as often as you like.** A small model turns each text into a vector, 384 numbers that stand for its meaning, and Vertica stores it next to the
 row. This is the only slow computation, and it happens once per text. After that, a new question needs some marked examples and a fraction of a second.
 

@@ -329,6 +329,7 @@ The finished functions `vai.embed` and `vai.embed_rows` (2026-12-27), model Mini
 | Time of that whole run, 13,072 embeddings included | 13 s on W | partial: one run |
 | `learn` with 200 / 1,000 examples, cross-validation included | 68 / 487 ms | partial: one run |
 | `matches` on 100,000 vectors, rule from a table | 0.35 s | partial: one run |
+| `matches` on 100,000 / 1 million / 2 million vectors (2026-12-28, W, one node, not tuned; 20,000 texts repeated, runs 2 to 5 of 5) | 0.38 to 0.39 / 9.7 to 9.9 / 10.9 to 11.1 s; reading the vectors alone 0.04 / 6.3 / 6.8 s | partial: one table each; why 1 million takes more than 10 times as long is not examined |
 | `suggest` over 100,000 rows | 0.47 s | partial: one run |
 | One rule used on two processor types, 2,000 texts embedded on each | no text changes sides; largest difference of a probability 0.045 | final |
 | Size of a rule | 4.7 KB | final |

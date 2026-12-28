@@ -57,7 +57,7 @@ FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants 
 
 ## What is it
 
-**vertica-ai-udx**, `vai` for short, is an open source library of functions for Vertica. After the installation they are called from SQL like any built-in function:
+**vertica-ai-udx**, `vai` for short, is a demo: a library of functions for Vertica. After the installation they are called from SQL like any built-in function:
 
 - `embed` and `embed_rows` turn texts into vectors, so that a query can search by meaning. We tested English, Hebrew and Arabic; the authors of the model name
   about 100 languages.
@@ -101,6 +101,11 @@ There is no correct answer in any model. There is only the answer that your busi
 show them: this one yes, that one no.
 
 ## The answer
+
+<p align="center"><img src="docs/how_it_works.png" width="560" alt="How it works in three steps. Load: a small model reads every ticket and stores its meaning, and similar meanings get similar colors. Teach: marked examples, yes or no, become one learned rule, wants_to_leave. Ask: WHERE vai.matches(ticket_meaning, wants_to_leave) finds the two tickets from subscribers who want to leave."></p>
+
+*The whole idea in one picture: load, teach, ask. In the examples below, `ticket_text` is the column `body`, `ticket_meaning` is the column `vec`, and
+`wants_to_leave` is the column `rule`. The 22 examples are the 18 of step 2 and the 4 of step 3.*
 
 ### Step 1: turn meaning into numbers, once
 
