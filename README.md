@@ -12,6 +12,11 @@ Small open models run **inside Vertica, on the CPU**. There is no LLM server to 
 
 **Tested in English, Hebrew and Arabic**, see [the results](#english-hebrew-and-arabic). The authors of the default model name about 100 languages.
 
+[![The title page of the film: Who Wants to Leave? Teaching Vertica to Understand Text, and a map of twenty tickets](docs/video.jpg)](https://youtu.be/UjNe0S2NlgE)
+
+**▶ [Who Wants to Leave? Teaching Vertica to Understand Text, in SQL](https://youtu.be/UjNe0S2NlgE)** (YouTube, 10 minutes).
+The whole way with twenty tickets, step by step: install, load, teach, improve, ask.
+
 ```sql
 SELECT region, COUNT(*) AS tickets_at_risk
 FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) GROUP BY region ORDER BY region;
