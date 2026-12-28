@@ -93,7 +93,9 @@ INSERT INTO marks (body, leaves, vec) SELECT body, id = 19, vec FROM tickets WHE
 UPDATE rules SET rule = (SELECT rule FROM (SELECT vai.learn(vec, leaves) OVER () FROM marks) r) WHERE name = 'wants to leave';
 COMMIT;
 SELECT region, COUNT(*) AS tickets_at_risk
-FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) GROUP BY region ORDER BY region;
+FROM tickets
+WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave'))
+GROUP BY region ORDER BY region;
 SELECT id, region, body FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) ORDER BY id;
 
 \echo '== 9. vai.learn with categories, vai.category'

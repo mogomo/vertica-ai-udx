@@ -42,7 +42,9 @@ this query, and the answer is right:
 
 ```sql
 SELECT region, COUNT(*) AS tickets_at_risk
-FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) GROUP BY region ORDER BY region;
+FROM tickets
+WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave'))
+GROUP BY region ORDER BY region;
 ```
 ```
  region | tickets_at_risk
@@ -709,7 +711,9 @@ How many customers may leave, by region? A question about meaning becomes ordina
 
 ```sql
 SELECT region, COUNT(*) AS tickets_at_risk
-FROM tickets WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave')) GROUP BY region ORDER BY region;
+FROM tickets
+WHERE vai.matches(vec, (SELECT rule FROM rules WHERE name = 'wants to leave'))
+GROUP BY region ORDER BY region;
 ```
 ```
  region | tickets_at_risk
